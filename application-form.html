@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application Form | Institute of Business Psychology of Nigeria (IBP)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10304a;--teal:#1d7f86;--teal-d:#14595e;--gold:#c8a24a;--paper:#fbfaf6;--sand:#f1eee4;--slate:#2b3640;--soft:#5d6a75;--line:rgba(16,48,74,.15);--red:#b3261e;--green:#2e7d46}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--slate);font-family:Inter,sans-serif}
+h1,h2,h3{font-family:Sora,sans-serif;color:var(--ink);margin:0}a{color:var(--teal-d)}
+.hero{background:linear-gradient(120deg,var(--ink),var(--teal-d));color:#fff;padding:44px 24px}
+.hero div{max-width:1150px;margin:auto}.hero span{color:var(--gold);font:600 .72rem Sora;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{color:#fff;font-size:clamp(1.6rem,3.5vw,2.4rem);margin:8px 0}.hero p{margin:0;max-width:60ch;color:#d6e3ea;line-height:1.6}
+.layout{max-width:1150px;margin:0 auto;padding:36px 24px 80px;display:grid;grid-template-columns:270px 1fr;gap:36px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+aside{align-self:start;position:sticky;top:160px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold)}
+@media(max-width:860px){aside{position:static}.step-text{display:none}.steps{display:flex}.step{flex:1;justify-content:center}}
+aside .h{padding:16px 18px;background:var(--sand);font:700 .72rem Sora;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.step{display:flex;gap:12px;align-items:center;padding:13px 18px;border-top:1px solid var(--line);font-size:.85rem;color:var(--soft)}
+.step i{font:700 .8rem Sora;width:28px;height:28px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:#fff;font-style:normal}
+.step.active{color:var(--ink);font-weight:600}.step.active i{background:var(--teal);border-color:var(--teal);color:#fff}
+.step.done i{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+aside .f{padding:14px 18px;border-top:1px solid var(--line);font-size:.78rem;color:var(--soft);line-height:1.6}
+.panel{display:none}.panel.active{display:block}
+.panel h2{font-size:1.5rem;margin-bottom:6px}.panel h2 em{font-style:normal;color:var(--teal)}.sub{color:var(--soft);line-height:1.65;margin:0 0 24px}
+.sec{font:700 .72rem Sora;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:7px;margin:26px 0 16px}
+.row{display:grid;gap:16px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:640px){.c2,.c3{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+label{font:600 .82rem Sora;color:var(--ink)}.req{color:var(--red)}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:3px;font:.9rem Inter;background:#fff;color:var(--slate)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(29,127,134,.18)}
+.error{border-color:var(--red)!important}.hint{font-size:.78rem;color:var(--soft)}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.choice label{display:block;cursor:pointer;font:600 .86rem Sora}.choice input{display:none}
+.choice span{display:block;padding:14px;border:1.5px solid var(--line);border-radius:3px;background:#fff;transition:.15s}
+.choice small{display:block;font:500 .74rem Inter;color:var(--soft);margin-top:3px}
+.choice input:checked+span{border-color:var(--teal);background:#e9f4f4;box-shadow:inset 3px 0 0 var(--teal)}
+.info{display:none;background:var(--sand);border-left:3px solid var(--gold);padding:16px 18px;font-size:.87rem;line-height:1.7;margin:18px 0}
+.info b{display:block;font:700 .9rem Sora;color:var(--ink);margin-bottom:4px}.info ul{margin:6px 0 0;padding-left:18px}
+.drop{border:1.5px dashed var(--line);background:#fff;padding:16px;border-radius:3px}.drop.error{background:#fdf0ef}
+.drop .name{font-size:.82rem;color:var(--green);margin-top:8px;word-break:break-all}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+button{font:600 .86rem Sora;padding:12px 26px;border-radius:3px;cursor:pointer;border:1.5px solid var(--teal-d)}
+.next,.sub-btn{background:var(--teal-d);color:#fff}.next:hover,.sub-btn:hover{background:var(--ink);border-color:var(--ink)}
+.prev{background:transparent;color:var(--ink);border-color:var(--line)}.sub-btn:disabled{opacity:.6;cursor:wait}
+.rv{background:var(--sand);padding:18px 20px;margin-bottom:14px}.rv h3{font:700 .78rem Sora;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:12px}
+.rv h3 a{cursor:pointer;color:var(--teal-d);text-transform:none;letter-spacing:0}
+.rv dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}@media(max-width:640px){.rv dl{grid-template-columns:1fr}}
+.rv dt{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}.rv dd{margin:2px 0 0;font-size:.88rem;font-weight:500;word-break:break-word}
+.decl{border:1.5px solid var(--line);background:#fff;padding:18px;margin:20px 0;font-size:.84rem;line-height:1.7;color:var(--soft)}
+.decl label{display:flex;gap:10px;font:500 .85rem Inter;color:var(--slate);align-items:flex-start}.decl input{width:auto;margin-top:4px}
+.alert{display:none;background:#fbeceb;border:1px solid #e3b6b1;color:#7a2a22;padding:13px 16px;font-size:.86rem;margin-bottom:20px}
+.hp{position:absolute;left:-9999px}
+#ok{display:none;text-align:center;padding:40px 10px}#ok .tick{width:72px;height:72px;border-radius:50%;background:var(--teal-d);color:#fff;font-size:2rem;display:grid;place-items:center;margin:0 auto 18px}
+#ok p{max-width:520px;margin:12px auto;line-height:1.75;color:var(--soft)}
+.ref{display:inline-block;background:var(--ink);color:var(--gold);font:700 1.3rem Sora;letter-spacing:.06em;padding:16px 26px;margin:10px 0 22px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:where(header.site,footer) *{box-sizing:border-box;margin:0;padding:0}
+header.site,footer{font-family:'Mukta',system-ui,sans-serif;font-size:18px;line-height:1.55;color:#2b2b2b}
+header.site h2,footer h4{font-family:'Montserrat',sans-serif;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+header.site h2{color:#1e1e1e}header.site img,footer img{max-width:100%;display:block}header.site a,footer a{color:inherit}
+html{scroll-padding-top:150px}section.t{scroll-margin-top:0}
+header.site,footer,.wa,.skip{--ink:#10243b;
+  --ink-2:#1b3a5c;
+  --brand:#c9971c;
+  --brand-dark:#a97c0e;
+  --brand-deep:#6e5008;
+  --brand-text:#85600a;
+  --gold:#f0c24a;
+  --grey:#efefef;
+  --grey-2:#dcdcdc;
+  --line:#d9d9d9;
+  --text:#2b2b2b;
+  --muted:#5b5b5b;
+  --radius:10px;
+  --shadow:0 3px 8px rgba(0,0,0,.22);}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:8px;z-index:200;font-weight:700}
+.skip:focus{left:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:18px;border:1px solid transparent;cursor:pointer;transition:.2s;font-family:inherit;line-height:1.3}
+.btn-fill{background:var(--brand);color:#1e1e1e;box-shadow:var(--shadow)}
+.btn-fill:hover{background:#232323;color:#fff}
+.btn-line{background:#fff;border-color:var(--brand);color:var(--brand-text);box-shadow:var(--shadow)}
+.btn-line:hover{background:var(--brand);color:#1e1e1e}
+.btn-gold{background:var(--gold);color:#1e1e1e;box-shadow:var(--shadow)}
+.btn-gold:hover{background:#fff}
+.btn .arr{width:0;height:0;border-left:7px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+header.site{background:#fff;position:sticky;top:0;z-index:100}
+.hd{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center;padding-top:10px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;padding-bottom:8px;min-width:0}
+.brand img{width:72px;height:72px;object-fit:contain;flex:none}
+.brand-name{display:flex;flex-direction:column;font-family:'Montserrat',sans-serif;font-weight:800;font-size:21px;line-height:1.2;letter-spacing:-.01em;color:#1e1e1e}
+.hd-right{display:contents}
+.hd .top-row{justify-self:end;margin-bottom:8px}
+nav.main{grid-column:1 / -1}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top-row{display:flex;gap:14px;align-items:center}
+.search{display:flex;border:1px solid #cfcfcf;border-radius:999px;overflow:hidden;background:#fff;width:300px}
+.search input{flex:1;border:0;padding:9px 16px;font-family:inherit;font-size:18px;color:var(--text);min-width:0;background:transparent}
+.search input:focus{outline:none}
+.search:focus-within{border-color:var(--brand);box-shadow:0 0 0 2px rgba(201,151,28,.35)}
+.search button{background:var(--brand);border:0;width:46px;cursor:pointer;display:grid;place-items:center}
+.search button:hover{background:#232323}
+.search button:hover svg{stroke:#fff}
+.search svg{width:20px;height:20px;stroke:#1e1e1e;fill:none;stroke-width:2.6;stroke-linecap:round}
+.top-row .btn{padding:7px 22px}
+nav.main ul{list-style:none;display:flex;gap:6px;justify-content:space-between}
+nav.main > ul > li > button{position:relative;display:block;background:none;border:0;cursor:pointer;font-family:inherit;font-size:18px;color:var(--text);padding:6px 14px 16px;z-index:3}
+nav.main > ul > li > a{display:block;font-size:18px;color:var(--text);text-decoration:none;padding:6px 14px 16px}
+nav.main > ul > li > a:hover{color:var(--brand-text)}
+nav.main > ul > li > button:hover,nav.main > ul > li.open > button{color:var(--brand-text)}
+nav.main > ul > li.open > button::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border-left:11px solid transparent;border-right:11px solid transparent;border-top:11px solid #fff;margin-top:0}
+.mega{display:none;position:absolute;left:0;right:0;top:100%;background:var(--grey);z-index:2;box-shadow:0 14px 24px rgba(0,0,0,.12)}
+li.open > .mega{display:block}
+.mega-in{display:grid;grid-template-columns:1.05fr 1.2fr 1.2fr;gap:56px;padding:34px 0 46px;position:relative}
+.mega h2{font-size:34px;margin-bottom:14px}
+.mega .desc{font-size:19px;line-height:1.6;margin-bottom:22px;color:#2b2b2b}
+.mega .close{position:absolute;right:0;top:12px;background:none;border:0;font-family:inherit;font-size:19px;cursor:pointer;color:#2b2b2b;display:flex;gap:10px;align-items:center}
+.mega .close b{font-size:26px;line-height:1;font-weight:700}
+nav.main .mega ul{display:block;gap:0;padding-top:20px}
+.mega li{border-bottom:1px solid var(--line)}
+.mega li a{display:block;position:relative;padding:12px 8px 12px 32px;text-decoration:none;font-size:19px;color:#2b2b2b}
+.mega li a::before{content:"";position:absolute;left:8px;top:50%;margin-top:-6px;border-left:7px solid var(--brand);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.mega li a:hover{color:var(--brand-text)}
+.mega li.sub a{padding-left:62px;color:#6b6b6b;font-size:18px}
+.mega li.sub a::before{left:38px;border-left-color:#8a8a8a}
+nav.main .mega ul + ul{padding-top:20px}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:40px 0;text-align:center}
+.cbp .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.band .btn-gold{background:#232323;color:#fff}
+.band .btn-gold:hover{background:#fff;color:#1e1e1e}
+.band .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer{background:#232323;color:#d2d2d2;padding:64px 0 28px;font-size:17px}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1.3fr .7fr;gap:36px}
+footer h4{color:#fff;font-size:19px;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--gold)}
+footer address{font-style:normal;margin-bottom:14px}
+.socials{display:flex;gap:12px}
+.socials a{width:46px;height:46px;border:1px solid var(--brand);border-radius:50%;display:grid;place-items:center;color:#fff;transition:.2s}
+.socials a:hover{background:var(--brand);color:#1e1e1e}
+.socials svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.foot-logo{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:var(--radius);padding:4px;margin-bottom:14px}
+.legal{border-top:1px solid rgba(255,255,255,.18);margin-top:44px;padding-top:22px;font-size:15px;color:#a5a5a5;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.wa{position:fixed;right:20px;bottom:20px;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);text-decoration:none;font-size:26px;z-index:90}
+.menu-toggle{display:none;background:#232323;color:#fff;border:0;border-radius:999px;padding:9px 20px;font-weight:600;cursor:pointer;font-family:inherit;font-size:17px}
+@media (max-width:1100px){.hd{grid-template-columns:1fr auto;align-items:center}
+.hd-right{display:contents}
+.top-row{grid-column:1 / -1;order:3;width:100%}
+.search{flex:1;width:auto}
+.menu-toggle{display:block}
+nav.main{grid-column:1 / -1;order:4;display:none;width:100%;padding-bottom:16px}
+nav.main.open{display:block}
+nav.main ul{flex-direction:column;gap:0}
+nav.main > ul > li{border-bottom:1px solid var(--line)}
+nav.main > ul > li > button{width:100%;text-align:left;padding:14px 4px}
+nav.main > ul > li.open > button::after{display:none}
+.mega{position:static;box-shadow:none;margin:0 -24px}
+.mega-in{grid-template-columns:1fr;gap:10px;padding:20px 24px 28px;width:100%}
+.mega .close{display:none}
+.brand img{width:56px;height:56px}
+.brand-name{font-size:16px}
+nav.main > ul > li > a{padding:14px 4px}
+nav.main ul{justify-content:flex-start}
+.cbp .wrap{grid-template-columns:1fr}
+.foot{grid-template-columns:1fr 1fr}
+.proof .wrap{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){.search{width:100%}
+.top-row{flex-wrap:wrap}
+.foot{grid-template-columns:1fr}
+}
+.btn-ghost{background:rgba(0,0,0,.25);border-color:#fff;color:#fff}
+.btn-ghost:hover{background:#fff;color:#1e1e1e}
+nav.main > ul > li > button,nav.main > ul > li > a{line-height:1.55}
+.brand-name span{white-space:nowrap}
+@media (max-width:1100px){@media (max-width:620px){.hd{column-gap:10px}
+.brand{gap:10px}
+.brand img{width:48px;height:48px}
+.brand-name{font-size:min(13px,3.1vw)}
+.menu-toggle{padding:9px 14px}
+}
+}
+header.site .wrap,footer .wrap{max-width:none;padding-left:0;padding-right:0}
+</style>
+</head>
+<body>
+<header class="site" id="top">
+  <div class="wrap hd">
+    <a class="brand" href="index.html" aria-label="The Institute of Business Psychology of Nigeria, home">
+      <img src="assets/logo.png" alt="IBP logo" width="72" height="72">
+      <span class="brand-name"><span>The Institute of Business</span><span>Psychology of Nigeria</span></span>
+    </a>
+
+    <div class="hd-right">
+      <div class="top-row">
+        <form class="search" role="search" action="search-results.html" method="get" autocomplete="off">
+          <input type="search" name="q" placeholder="Search site" aria-label="Search site">
+          <button type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+          </button>
+        </form>
+        <a class="btn btn-fill" href="application-form.html">Apply now</a>
+      </div>
+
+      <button class="menu-toggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+
+      <nav class="main" id="mainnav" aria-label="Main">
+        <ul>
+
+          <li class="has-mega">
+            <button aria-expanded="false">About Us</button>
+            <div class="mega"><div class="wrap mega-in">
+              <div>
+                <h2>About Us</h2>
+                <p class="desc">IBP advances Business Psychology as an interdisciplinary field to improve workplace and organisational performance.</p>
+                <a class="btn btn-fill" href="about-us.html">About IBP <span class="arr"></span></a>
+              </div>
+              <ul>
+                <li><a href="about-us.html">About IBP</a></li>
+                <li><a href="presidents-message.html">President’s message</a></li>
+                <li><a href="our-history-2.html">Our history</a></li>
+                <li><a href="who-we-are.html">Who we are</a></li>
+              </ul>
+              <ul>
+                <li><a href="board-members-2.html">Board members</a></li>
+                <li><a href="index.html#advisors">International advisory members</a></li>
+                <li><a href="domains-of-practice-2.html">Domains of practice</a></li>
+                <li><a href="contact-ibp.html">Contact IBP</a></li>
+              </ul>
+              <button class="close" type="button">Close <b>×</b></button>
+            </div></div>
+          </li>
+
+          <li class="has-mega">
+            <button aria-expanded="false">Membership</button>
+            <div class="mega"><div class="wrap mega-in">
+              <div>
+                <h2>Membership</h2>
+                <p class="desc">Whether you are a seasoned professional, emerging expert, or just beginning your journey in business psychology, we offer a membership path tailored to your career stage.</p>
+                <a class="btn btn-fill" href="membership.html">Membership categories <span class="arr"></span></a>
+              </div>
+              <ul>
+                <li><a href="membership.html">Membership categories</a></li>
+                <li><a href="benefits-of-ibp.html">Benefits of IBP</a></li>
+                <li><a href="application-form.html">Application form</a></li>
+              </ul>
+              <ul>
+                <li><a href="membership.html#member-fellow">Fellow Membership (FIBP)</a></li>
+                <li><a href="membership.html#member-full">Full Membership (MIBP)</a></li>
+                <li><a href="membership.html#member-associate">Associate Membership (AIBP)</a></li>
+                <li><a href="membership.html#member-graduate">Graduate Member (GIBP)</a></li>
+              </ul>
+              <button class="close" type="button">Close <b>×</b></button>
+            </div></div>
+          </li>
+
+          <li class="has-mega">
+            <button aria-expanded="false">CBPsychol®</button>
+            <div class="mega"><div class="wrap mega-in">
+              <div>
+                <h2>CBPsychol®</h2>
+                <p class="desc">The Certified Business Psychologist (CBPsychol®) designation is awarded through a structured, assessment-based process designed to ensure professional competence, ethical practice, and real-world application.</p>
+                <a class="btn btn-fill" href="level-7-qualification.html">Explore CBPsychol® <span class="arr"></span></a>
+              </div>
+              <ul>
+                <li><a href="level-7-qualification.html">CBPsychol®</a></li>
+                <li><a href="qualifications.html">CBPsychol® Conversion Programme</a></li>
+                <li><a href="nysc-programme.html">NYSC Programme</a></li>
+              </ul>
+              <ul>
+                <li><a href="assets/governor.pdf">CBPsychol® Governance &amp; Certification Framework (PDF)</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+              </ul>
+              <button class="close" type="button">Close <b>×</b></button>
+            </div></div>
+          </li>
+
+          <li class="has-mega">
+            <button aria-expanded="false">Consulting Services</button>
+            <div class="mega"><div class="wrap mega-in">
+              <div>
+                <h2>Consulting Services</h2>
+                <p class="desc">Our consulting practice bridges behavioural science with business performance, empowering leaders to create psychologically healthy, inclusive, and high-performing workplaces.</p>
+                <a class="btn btn-fill" href="mailto:consultingservices@theibpnigeria.org">Book a consultation <span class="arr"></span></a>
+              </div>
+              <ul>
+                <li><a href="consulting-services.html#consult-value">Strategic Value Creation and Innovation</a></li>
+                <li><a href="consulting-services.html#consult-engagement">Workplace Engagement &amp; Behavioural Consulting</a></li>
+                <li><a href="consulting-services.html#consult-leadership">Leadership Development &amp; Coaching</a></li>
+                <li><a href="consulting-services.html#consult-diversity">Diversity, Inclusion &amp; Cultural Transformation</a></li>
+              </ul>
+              <ul>
+                <li><a href="consulting-services.html#consult-consumer">Consumer and Market Psychology</a></li>
+                <li><a href="consulting-services.html#consult-ethics">Ethical Practice &amp; Governance Consulting</a></li>
+                <li><a href="consulting-services.html#consult-research">Organisational Research &amp; Data Interpretation</a></li>
+              </ul>
+              <button class="close" type="button">Close <b>×</b></button>
+            </div></div>
+          </li>
+
+          <li><a href="centres.html">Reciprocal Arrangement</a></li>
+          <li><a href="career-opportunities.html">Career Opportunities</a></li>
+          <li><a href="faq.html">Faq</a></li>
+
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+<div class="hero"><div><span>IBP Application Portal</span><h1>Apply for IBP Membership or the CBPsychol® Diploma</h1><p>Complete each step carefully. Applications are reviewed by the IBP Secretariat, and you will be contacted on the email address you provide.</p></div></div>
+
+<div class="layout" id="layout">
+<aside><div class="h">Your Progress</div><div class="steps" id="steps"></div>
+<div class="f">Need help? Call <a href="tel:+2347077157386">07077157386</a> or <a href="tel:+2349094440777">09094440777</a>. WhatsApp (text only): 09090472881.</div></aside>
+
+<main>
+<div class="alert" id="alert"></div>
+<form id="form" novalidate autocomplete="on">
+<input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+<!-- STEP 1 -->
+<section class="panel active" id="panel-1">
+<h2>Choose Your <em>Application</em></h2>
+<p class="sub">Select the IBP membership category you are applying for. You may also apply for the CBPsychol® Professional Diploma.</p>
+<div class="sec">Membership Category <span class="req">*</span></div>
+<div class="choice" id="memberChoice">
+<label><input type="radio" name="membership" value="Fellow (FIBP)"><span>Fellow (FIBP)<small>₦250,000</small></span></label>
+<label><input type="radio" name="membership" value="Full Member (MIBP)"><span>Full Member (MIBP)<small>₦200,000</small></span></label>
+<label><input type="radio" name="membership" value="Associate (AIBP)"><span>Associate (AIBP)<small>₦150,000</small></span></label>
+<label><input type="radio" name="membership" value="Graduate (GIBP)"><span>Graduate (GIBP)<small>₦70,000</small></span></label>
+<label><input type="radio" name="membership" value="Corporate"><span>Corporate<small>Contact IBP for fee</small></span></label>
+</div>
+<div class="info" id="info"></div>
+<div class="sec">Professional Diploma (optional)</div>
+<div class="field"><label class="choice" style="display:block"><span style="font-weight:500;font-size:.88rem"><input type="checkbox" name="diploma" id="diploma" value="Certified Business Psychologist - CBPsychol®" style="display:inline;width:auto;margin-right:8px">I also want to apply for the <b>Certified Business Psychologist – CBPsychol®</b> Professional Postgraduate Diploma (9 modules, 12 months, 100% online)</span></label></div>
+<div class="nav"><span></span><button type="button" class="next" onclick="go(2)">Continue →</button></div>
+</section>
+
+<!-- STEP 2 -->
+<section class="panel" id="panel-2">
+<h2>General <em>Information</em></h2>
+<p class="sub">Your contact details as they should appear on IBP records.</p>
+<div class="sec">Personal</div>
+<div class="row c2">
+<div class="field"><label>First Name <span class="req">*</span></label><input name="firstName" id="firstName" required autocomplete="given-name"></div>
+<div class="field"><label>Other Name(s) <span class="req">*</span></label><input name="otherNames" id="otherNames" required autocomplete="family-name"></div>
+</div>
+<div class="row c2">
+<div class="field"><label>Email Address <span class="req">*</span></label><input type="email" name="email" id="email" required autocomplete="email"></div>
+<div class="field"><label>Repeat Email to Confirm <span class="req">*</span></label><input type="email" id="emailConfirm" required autocomplete="off"></div>
+</div>
+<div class="field"><label>Primary Phone Number <span class="req">*</span></label><input type="tel" name="phone" id="phone" required autocomplete="tel" placeholder="+234 800 000 0000"></div>
+<div class="sec">Organisation &amp; Address</div>
+<div class="row c2">
+<div class="field"><label>Company Name</label><input name="company" id="company" autocomplete="organization"></div>
+<div class="field"><label>Job Title</label><input name="jobTitle" id="jobTitle" autocomplete="organization-title"></div>
+</div>
+<div class="field"><label>Address <span class="req">*</span></label><input name="address" id="address" required autocomplete="street-address"></div>
+<div class="row c3">
+<div class="field"><label>City <span class="req">*</span></label><input name="city" id="city" required></div>
+<div class="field"><label>State / Province <span class="req">*</span></label><input name="state" id="state" required></div>
+<div class="field"><label>Postcode</label><input name="postcode" id="postcode" autocomplete="postal-code"></div>
+</div>
+<div class="field"><label>Country <span class="req">*</span></label><select name="country" id="country" required></select></div>
+<div class="nav"><button type="button" class="prev" onclick="go(1)">← Back</button><button type="button" class="next" onclick="go(3)">Continue →</button></div>
+</section>
+
+<!-- STEP 3 -->
+<section class="panel" id="panel-3">
+<h2>Professional <em>Background</em></h2>
+<p class="sub">Help the Membership Committee understand your work and experience.</p>
+<div class="field"><label>Which category best describes your current role? <span class="req">*</span></label>
+<select name="roleCategory" id="roleCategory" required><option value="">Please select</option><option>Independent Business Psychologist</option><option>Employment Business Psychologist Consultant</option><option>In-house Business Psychology role</option><option>Academic Business Psychologist</option><option>HR Professional</option><option>L&amp;D Professional</option><option>Other role-employed</option><option>Other roles - independent/self-employed</option><option>Student</option><option>Retired</option></select></div>
+<div class="field"><label>How long have you practised in Business Psychology? <span class="req">*</span></label>
+<select name="yearsPractice" id="yearsPractice" required><option value="">Please select</option><option>No Experience</option><option>1 Year</option><option>2 Years</option><option>3 Years</option><option>4 Years</option><option>5 Years</option><option>6 Years</option><option>7 Years</option><option>8 Years</option><option>9 Years</option><option>Over 10 Years</option></select></div>
+<div class="field"><label>Short description of your business psychology work <span class="req">*</span></label><textarea name="workDescription" id="workDescription" rows="5" required maxlength="2000"></textarea><div class="hint">Students and new graduates: describe your studies and interests.</div></div>
+<div class="field"><label>How did you hear of the IBP? <span class="req">*</span></label>
+<select name="heardFrom" id="heardFrom" required><option value="">Please select</option><option>IBP Member</option><option>Word of Mouth</option><option>Was a previous member</option><option>Speaker Event</option><option>Facebook</option><option>Instagram</option><option>Google / Web Search</option></select></div>
+<div class="nav"><button type="button" class="prev" onclick="go(2)">← Back</button><button type="button" class="next" onclick="go(4)">Continue →</button></div>
+</section>
+
+<!-- STEP 4 -->
+<section class="panel" id="panel-4">
+<h2>Supporting <em>Documents</em></h2>
+<p class="sub">Maximum 5MB per file. Photo: JPG or PNG. CV and credentials: PDF, DOC, DOCX (credentials may also be JPG or PNG).</p>
+<div class="field"><label>Colour Passport Photo <span class="req">*</span></label><div class="drop" id="drop-photo"><input type="file" name="upload_photo" id="upload_photo" accept=".jpg,.jpeg,.png" data-max="5"><div class="name" id="n-upload_photo"></div></div></div>
+<div class="field"><label>Curriculum Vitae (CV) <span class="req">*</span></label><div class="drop" id="drop-cv"><input type="file" name="upload_cv" id="upload_cv" accept=".pdf,.doc,.docx" data-max="5"><div class="name" id="n-upload_cv"></div></div></div>
+<div class="field"><label>Credentials (degree / certificates) <span class="req">*</span></label><div class="drop" id="drop-cred"><input type="file" name="upload_credentials" id="upload_credentials" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" data-max="5"><div class="name" id="n-upload_credentials"></div><div class="hint">Combine several certificates into one PDF.</div></div></div>
+<div class="nav"><button type="button" class="prev" onclick="go(3)">← Back</button><button type="button" class="next" onclick="go(5)">Review →</button></div>
+</section>
+
+<!-- STEP 5 -->
+<section class="panel" id="panel-5">
+<h2>Review &amp; <em>Submit</em></h2>
+<p class="sub">Check everything below. Use Edit to correct any step.</p>
+<div class="rv"><h3>Application <a onclick="go(1)">Edit</a></h3><dl id="rv1"></dl></div>
+<div class="rv"><h3>General Information <a onclick="go(2)">Edit</a></h3><dl id="rv2"></dl></div>
+<div class="rv"><h3>Background &amp; Documents <a onclick="go(3)">Edit</a></h3><dl id="rv3"></dl></div>
+<div class="decl"><p>I confirm that the information and documents I have provided are true and accurate. I understand that submission does not guarantee admission and that IBP may verify my credentials. I understand the applicable membership or programme fee is payable as directed by the IBP Secretariat.</p>
+<label><input type="checkbox" id="decl"><span id="declText">I agree to the above declaration, the <a href="policies-and-procedures.html" target="_blank" rel="noopener">Policies &amp; Privacy</a> and <a href="terms-and-conditions.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</span></label></div>
+<div class="nav"><button type="button" class="prev" onclick="go(4)">← Back</button><button type="button" class="sub-btn" id="submitBtn" onclick="submitApp()">Submit Application</button></div>
+</section>
+</form>
+
+<div id="ok"><div class="tick">✓</div><h2>Application <em style="font-style:normal;color:var(--teal)">Submitted</em></h2>
+<p>Thank you for applying to the Institute of Business Psychology of Nigeria. A confirmation has been sent to <b id="okEmail"></b>. The Secretariat will review your application and contact you with next steps, including payment details.</p>
+<div class="ref" id="okRef"></div><br><a href="index.html">Return to IBP website</a></div>
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img class="foot-logo" src="assets/logo.png" alt="IBP logo" width="84" height="84" loading="lazy">
+        <h4>The Institute of Business Psychology of Nigeria</h4>
+        <p>Advancing Business Psychology as an interdisciplinary field, to improve workplace and organisational performance.</p>
+      </div>
+      <div>
+        <h4>Site navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="membership.html">Membership categories</a></li>
+          <li><a href="career-opportunities.html">Career opportunities</a></li>
+          <li><a href="about-us.html">About us</a></li>
+          <li><a href="contact-ibp.html">Contact us</a></li>
+          <li><a href="policies-and-procedures.html">Policies and privacy</a></li>
+          <li><a href="terms-and-conditions.html">Terms and conditions</a></li>
+          <li><a href="website-disclaimer.html">Website disclaimer</a></li>
+          <li><a href="about-cookies.html">About cookies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Registered office</h4>
+        <address><strong style="color:#fff">Lagos</strong><br>Suite 100, Rear Car Park Wing, 38 Opebi Road, Ikeja, Lagos</address>
+        <address><strong style="color:#fff">Abuja</strong><br>Apartment 4, Plot 104, Emmanuel Adiele Street, off Mike Akhigbe Road, Jabi, Abuja</address>
+        <p><a href="tel:+2347077157386">07077157386</a> | <a href="tel:+2349090472881">09090472881</a></p>
+      </div>
+      <div>
+        <h4>Follow us</h4>
+        <div class="socials">
+          <a href="https://web.facebook.com/Institute-of-Business-Psychology-Nigeria-269840127148335/" target="_blank" rel="noopener" aria-label="IBP Nigeria on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.linkedin.com/company/the-institute-of-business-psychology-nigeria/" target="_blank" rel="noopener" aria-label="IBP Nigeria on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://www.instagram.com/inst.bus_psych/" target="_blank" rel="noopener" aria-label="IBP Nigeria on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2013 – 2026 IBP Nigeria. All rights reserved.</span>
+      <span>Our Certified Business Psychology CBPsychol® is duly registered with the Ministry of Trade and Investment, Commercial Law Department Office</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const STEPS=['Application','General Information','Background','Documents','Review & Submit'];
+const INFO={
+'Fellow (FIBP)':['Fee ₦250,000','15+ years post-graduation experience, including 10+ years in a senior/leadership role','Proven contribution through research, publications, leadership, consultancy or teaching','Already hold Full Member (MIBP) status or equivalent','Endorsement by two existing Fellows or equivalent referees'],
+'Full Member (MIBP)':['Fee ₦200,000','5–10 years of work experience in HR, coaching, consulting, OD, psychology or related areas','Recognised degree in psychology, business, HR or allied disciplines','Demonstrable experience applying behavioural insight in organisations','Professional portfolio (CV, project samples or impact evidence)'],
+'Associate (AIBP)':['Fee ₦150,000','Degree or diploma (completed or in progress) in psychology, business, HR or related fields','Up to 5 years of professional experience in a relevant area'],
+'Graduate (GIBP)':['Fee ₦70,000','Completed undergraduate or postgraduate degree in psychology, business, HR, behavioural science or related field','Limited or no professional experience yet'],
+'Corporate':['Fee: not published online — the Secretariat will confirm after you apply']};
+let cur=1;
+const $=id=>document.getElementById(id), val=id=>($(id)?.value||'').trim();
+const mem=()=>document.querySelector('input[name=membership]:checked')?.value||'';
+
+// countries via Intl (no hard-coded list)
+(()=>{const dn=new Intl.DisplayNames(['en'],{type:'region'}),A='ABCDEFGHIJKLMNOPQRSTUVWXYZ',o=new Set();
+for(const a of A)for(const b of A){try{const n=dn.of(a+b);if(n&&n!==a+b&&!/Unknown/.test(n))o.add(n)}catch(e){}}
+$('country').innerHTML='<option value="">Select Country</option>'+[...o].sort().map(n=>`<option${n==='Nigeria'?' selected':''}>${n}</option>`).join('')})();
+
+function drawSteps(){$('steps').innerHTML=STEPS.map((s,i)=>`<div class="step ${i+1===cur?'active':''} ${i+1<cur?'done':''}"><i>${i+1<cur?'✓':i+1}</i><span class="step-text">${s}</span></div>`).join('')}
+function showErr(m){const a=$('alert');a.innerHTML=m;a.style.display=m?'block':'none';if(m)a.scrollIntoView({behavior:'smooth',block:'center'})}
+
+document.querySelectorAll('input[name=membership]').forEach(r=>r.addEventListener('change',()=>{
+ const d=INFO[mem()],b=$('info');b.innerHTML=`<b>${mem()}</b>${d[0]}<ul>${d.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul>`;b.style.display='block'}));
+
+document.querySelectorAll('input[type=file]').forEach(f=>f.addEventListener('change',()=>{
+ const file=f.files[0],n=$('n-'+f.id);n.textContent='';f.closest('.drop').classList.remove('error');
+ if(!file)return;
+ if(file.size>f.dataset.max*1048576){showErr('File too large. Maximum size is '+f.dataset.max+'MB.');f.value='';return}
+ showErr('');n.textContent='✅ '+file.name+' ('+(file.size/1024).toFixed(0)+'KB)'}));
+
+function valid(step){
+ let ok=true,msg='';const p=$('panel-'+step);
+ p.querySelectorAll('[required]').forEach(e=>{e.classList.remove('error');if(e.type!=='file'&&!e.value.trim()){e.classList.add('error');ok=false}});
+ if(step===1&&!mem()){ok=false;msg='Please select a membership category.'}
+ if(step===2){
+  if(val('email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))){$('email').classList.add('error');ok=false;msg='Enter a valid email address.'}
+  else if(val('email')!==val('emailConfirm')){$('emailConfirm').classList.add('error');ok=false;msg='Email addresses do not match.'}}
+ if(step===4)['upload_photo','upload_cv','upload_credentials'].forEach(id=>{const e=!$(id).files.length;$(id).closest('.drop').classList.toggle('error',e);if(e){ok=false;msg='Please upload all three required documents.'}});
+ if(!ok)showErr(msg||'Please complete the highlighted fields.');else showErr('');
+ return ok}
+
+function go(n){
+ if(n>cur){for(let s=cur;s<n;s++){if(!valid(s)){if(s!==cur)go(s);return}}}
+ $('panel-'+cur).classList.remove('active');cur=n;$('panel-'+cur).classList.add('active');
+ if(n===5)review();drawSteps();$('layout').scrollIntoView({behavior:'smooth'})}
+
+const row=(l,v)=>`<div><dt>${l}</dt><dd>${(v||'—').replace(/</g,'&lt;')}</dd></div>`;
+const fn=id=>$(id).files[0]?.name||'—';
+function review(){
+ $('rv1').innerHTML=row('Membership',mem())+row('Diploma',$('diploma').checked?$('diploma').value:'Not applying');
+ $('rv2').innerHTML=row('Name',val('firstName')+' '+val('otherNames'))+row('Email',val('email'))+row('Phone',val('phone'))+row('Company',val('company'))+row('Job Title',val('jobTitle'))+row('Address',[val('address'),val('city'),val('state'),val('postcode'),val('country')].filter(Boolean).join(', '));
+ $('rv3').innerHTML=row('Current Role',val('roleCategory'))+row('Years in Practice',val('yearsPractice'))+row('Heard of IBP via',val('heardFrom'))+row('Photo',fn('upload_photo'))+row('CV',fn('upload_cv'))+row('Credentials',fn('upload_credentials'))}
+
+function submitApp(){
+ for(const s of [1,2,3,4])if(!valid(s)){go(s);return}
+ if(!$('decl').checked){showErr('Please confirm the declaration before submitting.');return}
+ const b=$('submitBtn');b.disabled=true;b.textContent='Submitting…';
+ const fd=new FormData($('form'));fd.set('membership',mem());fd.set('diploma',$('diploma').checked?$('diploma').value:'');fd.set('emailConfirm',val('emailConfirm'));
+ fetch('send_mail_ibp.php',{method:'POST',body:fd}).then(r=>r.json()).then(d=>{
+  if(d.success){$('form').style.display='none';document.querySelector('aside').style.display='none';$('layout').style.gridTemplateColumns='1fr';
+   $('okEmail').textContent=val('email');$('okRef').textContent=d.ref;$('ok').style.display='block';$('ok').scrollIntoView({behavior:'smooth'})}
+  else{showErr(d.message||'Submission failed. Please try again or call the IBP office.');b.disabled=false;b.textContent='Submit Application'}
+ }).catch(()=>{showErr('Network error. Please check your connection and try again.');b.disabled=false;b.textContent='Submit Application'})}
+drawSteps();
+</script>
+<a class="wa" href="https://wa.me/2347077157386" aria-label="Chat with us on WhatsApp">💬</a>
+<script>
+(function(){
+  /* mega menu: opens on hover (desktop) or click/tap/keyboard; one at a time */
+  var items=document.querySelectorAll('nav.main > ul > li.has-mega');
+  var desktop=window.matchMedia('(min-width:1101px)');
+  var timer;
+  function closeAll(){items.forEach(function(li){li.classList.remove('open');li.querySelector('button').setAttribute('aria-expanded','false')})}
+  function openItem(li){closeAll();li.classList.add('open');li.querySelector(':scope > button').setAttribute('aria-expanded','true')}
+  items.forEach(function(li){
+    var b=li.querySelector(':scope > button');
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var wasOpen=li.classList.contains('open');
+      if(desktop.matches){openItem(li);return}   /* desktop: hover already opened it, so a click keeps it open */
+      closeAll();
+      if(!wasOpen){openItem(li)}
+    });
+    li.addEventListener('mouseenter',function(){
+      if(!desktop.matches)return;
+      clearTimeout(timer);openItem(li);
+    });
+    li.addEventListener('mouseleave',function(){
+      if(!desktop.matches)return;
+      clearTimeout(timer);
+      timer=setTimeout(function(){li.classList.remove('open');b.setAttribute('aria-expanded','false')},180);
+    });
+    li.querySelector('.close').addEventListener('click',closeAll);
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest('.mega'))closeAll()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+
+  /* mobile menu */
+  var toggle=document.querySelector('.menu-toggle'),nav=document.getElementById('mainnav');
+  toggle.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open);
+  });
+})();
+</script>
+</body>
+</html>

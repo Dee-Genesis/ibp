@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Institute of Business Psychology of Nigeria</title>
+<meta name="description" content="The Institute of Business Psychology of Nigeria (IBP) advances Business Psychology as an interdisciplinary field to improve workplace and organisational performance. Membership, CBPsychol® and Consulting Services.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10243b;
+  --ink-2:#1b3a5c;
+  --brand:#c9971c;
+  --brand-dark:#a97c0e;
+  --brand-deep:#6e5008;
+  --brand-text:#85600a;
+  --gold:#f0c24a;
+  --grey:#efefef;
+  --grey-2:#dcdcdc;
+  --line:#d9d9d9;
+  --text:#2b2b2b;
+  --muted:#5b5b5b;
+  --radius:10px;
+  --shadow:0 3px 8px rgba(0,0,0,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+.ccard:target,.mcard:target{box-shadow:0 0 0 3px var(--gold)}
+body{font-family:'Mukta',system-ui,sans-serif;color:var(--text);background:#fff;line-height:1.55;font-size:18px;border-top:3px solid #2b2b2b}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:800;color:#1e1e1e;line-height:1.15;letter-spacing:-.01em}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:8px;z-index:200;font-weight:700}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--brand-dark);outline-offset:3px}
+
+/* ---------- buttons (fully rounded pills) ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:18px;border:1px solid transparent;cursor:pointer;transition:.2s;font-family:inherit;line-height:1.3}
+.btn-fill{background:var(--brand);color:#1e1e1e;box-shadow:var(--shadow)}
+.btn-fill:hover{background:#232323;color:#fff}
+.btn-line{background:#fff;border-color:var(--brand);color:var(--brand-text);box-shadow:var(--shadow)}
+.btn-line:hover{background:var(--brand);color:#1e1e1e}
+.btn-gold{background:var(--gold);color:#1e1e1e;box-shadow:var(--shadow)}
+.btn-gold:hover{background:#fff}
+.btn .arr{width:0;height:0;border-left:7px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+
+/* ---------- header ---------- */
+header.site{background:#fff;position:sticky;top:0;z-index:100}
+.hd{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center;padding-top:10px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;padding-bottom:8px;min-width:0}
+.brand img{width:72px;height:72px;object-fit:contain;flex:none}
+.brand-name{display:flex;flex-direction:column;font-family:'Montserrat',sans-serif;font-weight:800;font-size:21px;line-height:1.2;letter-spacing:-.01em;color:#1e1e1e}
+.hd-right{display:contents}
+.hd .top-row{justify-self:end;margin-bottom:8px}
+nav.main{grid-column:1 / -1}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top-row{display:flex;gap:14px;align-items:center}
+.search{display:flex;border:1px solid #cfcfcf;border-radius:999px;overflow:hidden;background:#fff;width:300px}
+.search input{flex:1;border:0;padding:9px 16px;font-family:inherit;font-size:18px;color:var(--text);min-width:0;background:transparent}
+.search input:focus{outline:none}
+.search:focus-within{border-color:var(--brand);box-shadow:0 0 0 2px rgba(201,151,28,.35)}
+.search button{background:var(--brand);border:0;width:46px;cursor:pointer;display:grid;place-items:center}
+.search button:hover{background:#232323}
+.search button:hover svg{stroke:#fff}
+.search svg{width:20px;height:20px;stroke:#1e1e1e;fill:none;stroke-width:2.6;stroke-linecap:round}
+.top-row .btn{padding:7px 22px}
+
+nav.main ul{list-style:none;display:flex;gap:6px;justify-content:space-between}
+nav.main > ul > li > button{position:relative;display:block;background:none;border:0;cursor:pointer;font-family:inherit;font-size:18px;color:var(--text);padding:6px 14px 16px;z-index:3}
+nav.main > ul > li > a{display:block;font-size:18px;color:var(--text);text-decoration:none;padding:6px 14px 16px}
+nav.main > ul > li > a:hover{color:var(--brand-text)}
+nav.main > ul > li > button:hover,nav.main > ul > li.open > button{color:var(--brand-text)}
+nav.main > ul > li.open > button::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border-left:11px solid transparent;border-right:11px solid transparent;border-top:11px solid #fff;margin-top:0}
+
+/* ---------- mega menu ---------- */
+.mega{display:none;position:absolute;left:0;right:0;top:100%;background:var(--grey);z-index:2;box-shadow:0 14px 24px rgba(0,0,0,.12)}
+li.open > .mega{display:block}
+.mega-in{display:grid;grid-template-columns:1.05fr 1.2fr 1.2fr;gap:56px;padding:34px 0 46px;position:relative}
+.mega h2{font-size:34px;margin-bottom:14px}
+.mega .desc{font-size:19px;line-height:1.6;margin-bottom:22px;color:#2b2b2b}
+.mega .close{position:absolute;right:0;top:12px;background:none;border:0;font-family:inherit;font-size:19px;cursor:pointer;color:#2b2b2b;display:flex;gap:10px;align-items:center}
+.mega .close b{font-size:26px;line-height:1;font-weight:700}
+nav.main .mega ul{display:block;gap:0;padding-top:20px}
+.mega li{border-bottom:1px solid var(--line)}
+.mega li a{display:block;position:relative;padding:12px 8px 12px 32px;text-decoration:none;font-size:19px;color:#2b2b2b}
+.mega li a::before{content:"";position:absolute;left:8px;top:50%;margin-top:-6px;border-left:7px solid var(--brand);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.mega li a:hover{color:var(--brand-text)}
+.mega li.sub a{padding-left:62px;color:#6b6b6b;font-size:18px}
+.mega li.sub a::before{left:38px;border-left-color:#8a8a8a}
+nav.main .mega ul + ul{padding-top:20px}
+
+/* ---------- hero ---------- */
+.pathband{background:linear-gradient(180deg,#1d1d1d 0%,#232323 100%);color:#fff;position:relative;overflow:hidden;border-bottom:5px solid var(--brand)}
+.pathband::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,var(--gold) 2.2px,transparent 2.8px);background-size:20px 20px;opacity:.75;-webkit-mask-image:linear-gradient(90deg,#000 0,transparent 26%,transparent 74%,#000 100%);mask-image:linear-gradient(90deg,#000 0,transparent 26%,transparent 74%,#000 100%)}
+.pathband::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 50% 30%,rgba(201,151,28,.30),transparent 70%)}
+.pathband-in{position:relative;z-index:1;text-align:center;padding:56px 0 0}
+.pathband h2{color:#fff;font-size:clamp(34px,4.6vw,52px);margin-bottom:16px}
+.pathband p{max-width:760px;margin:0 auto 40px;font-size:20px;color:#e9e9e9}
+.tabrow{display:flex;justify-content:center;gap:10px;margin-bottom:-5px;position:relative}
+.tabrow button{font-family:'Montserrat',sans-serif;font-weight:800;font-size:19px;color:#fff;background:var(--brand-deep);border:0;border-radius:10px 10px 0 0;padding:16px 34px;min-width:290px;cursor:pointer;position:relative}
+.tabrow button[aria-selected="true"]{background:var(--brand);color:#1e1e1e}
+.tabrow button[aria-selected="true"]::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:5px;border-left:15px solid transparent;border-right:15px solid transparent;border-top:14px solid var(--brand);z-index:5}
+.tabrow button:hover{background:var(--brand-dark)}
+.tabrow button[aria-selected="true"]:hover{background:var(--brand);color:#1e1e1e}
+
+/* hero tab panels */
+.helpzone{background:linear-gradient(180deg,#d6d6d6 0%,#efefef 100%);padding:54px 0 64px}
+.panel{display:none;text-align:center}
+.panel.active{display:block}
+.panel > p{font-size:20px;color:#1e1e1e;margin-bottom:34px;max-width:780px;margin-inline:auto}
+.hcards{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;text-align:center}
+.hcard{background:#fff;border:1px solid var(--brand);border-radius:var(--radius);padding:28px 26px 30px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hcard h3{font-size:24px}
+.hcard p{font-size:18px;color:#3d3d3d;flex:1}
+
+/* ---------- sections ---------- */
+section{padding:84px 0}
+.alt{background:var(--grey)}
+.section-head{max-width:760px;margin-bottom:44px}
+.section-head h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+.section-head p{color:var(--muted);font-size:20px}
+.eyebrow{display:inline-block;text-transform:uppercase;letter-spacing:.14em;font-size:14px;font-weight:700;color:var(--brand-text);margin-bottom:12px}
+
+/* proof strip */
+.proof{background:#fff;border-bottom:1px solid var(--line)}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:40px 0;text-align:center}
+.proof strong{display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:52px;color:var(--brand-text);line-height:1}
+.proof span{font-size:18px;color:var(--muted)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}
+.chip{background:#fff;border:1px solid var(--brand);padding:4px 16px;border-radius:999px;font-size:16px;font-weight:500;color:var(--brand-text)}
+.vision{background:#232323;color:#fff;border-radius:var(--radius);padding:46px;border-bottom:5px solid var(--brand);position:relative}
+.vision small{color:var(--gold);text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:14px}
+.vision p{font-family:'Montserrat',sans-serif;font-weight:800;font-size:28px;line-height:1.3;margin-top:16px;color:#fff}
+
+/* shared bordered card */
+.card{background:#fff;border:1px solid var(--brand);border-radius:var(--radius)}
+
+.grid-5{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.domain{padding:22px 20px;font-weight:600;color:#1e1e1e;display:flex;flex-direction:column;gap:12px;transition:.2s;font-size:18px;line-height:1.35}
+.domain:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.domain i{font-style:normal;font-family:'Montserrat',sans-serif;font-weight:800;font-size:22px;color:var(--brand-text)}
+
+.aud{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.aud div{padding:20px;font-weight:500;color:#1e1e1e;display:flex;gap:12px;align-items:flex-start;line-height:1.4}
+.aud b{color:var(--brand-text)}
+
+.cards-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.mcard{padding:30px 24px 26px;display:flex;flex-direction:column;position:relative}
+.mcard.featured{border-width:2px;box-shadow:var(--shadow)}
+.mcard .badge{position:absolute;top:-14px;left:24px;background:var(--brand);color:#1e1e1e;font-size:13px;font-weight:700;padding:3px 14px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
+.mcard h3{font-size:24px}
+.mcard .post{color:var(--brand-text);font-weight:700;margin:2px 0 12px}
+.mcard p{font-size:17px;color:var(--muted);flex:1;margin-bottom:20px}
+.mcard .fee{font-family:'Montserrat',sans-serif;font-weight:800;font-size:30px;color:#1e1e1e;margin:18px 0 16px}
+.mcard .fee small{display:block;font-family:'Mukta';font-weight:500;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* cbpsychol */
+.cbp{background:#232323;color:#fff;border-bottom:5px solid var(--brand)}
+.cbp .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.cbp h2{color:#fff;font-size:clamp(28px,3.4vw,40px);margin-bottom:16px}
+.cbp p{color:#e3e3e3;margin-bottom:26px;font-size:20px}
+.cbp ul{list-style:none;display:grid;gap:14px}
+.cbp li{border:1px solid var(--brand);background:rgba(201,151,28,.16);border-radius:var(--radius);padding:14px 18px 14px 50px;position:relative;font-size:18px}
+.cbp li::before{content:"";position:absolute;left:20px;top:22px;border-left:8px solid var(--gold);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.cbp .eyebrow{color:var(--gold)}
+
+/* consulting */
+.cons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.ccard{padding:24px}
+.ccard h3{font-size:20px;margin-bottom:8px}
+.ccard p{font-size:17px;color:var(--muted)}
+.serve{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* advisors */
+.adv-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.adv{text-align:center;text-decoration:none;padding:26px 14px}
+.adv .av{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;background:#232323;color:var(--gold);display:grid;place-items:center;font-family:'Montserrat',sans-serif;font-weight:800;font-size:28px;border:3px solid var(--brand)}
+.adv h3{font-size:19px;margin-bottom:2px}
+.adv span{font-size:16px;color:var(--muted)}
+.adv:hover{box-shadow:var(--shadow)}
+
+/* resources */
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rcard{padding:26px;text-decoration:none;transition:.2s;display:block}
+.rcard:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.tag{display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 12px;border-radius:999px;background:var(--brand);color:#1e1e1e;margin-bottom:12px}
+.tag.g{background:#fff;border:1px solid var(--brand);color:var(--brand-text)}
+.tag.n{background:#232323}
+.rcard h3{font-size:21px;margin-bottom:8px}
+.rcard p{font-size:17px;color:var(--muted);margin-bottom:14px}
+.rcard em{font-style:normal;color:var(--brand-text);font-weight:700}
+
+/* cta band */
+.band{background:var(--brand);padding:56px 0;color:#1e1e1e}
+.band .btn-gold{background:#232323;color:#fff}
+.band .btn-gold:hover{background:#fff;color:#1e1e1e}
+.band .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.band h2{color:#1e1e1e;font-size:clamp(26px,3vw,36px);max-width:640px}
+
+/* footer */
+footer{background:#232323;color:#d2d2d2;padding:64px 0 28px;font-size:17px}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1.3fr .7fr;gap:36px}
+footer h4{color:#fff;font-size:19px;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--gold)}
+footer address{font-style:normal;margin-bottom:14px}
+.socials{display:flex;gap:12px}
+.socials a{width:46px;height:46px;border:1px solid var(--brand);border-radius:50%;display:grid;place-items:center;color:#fff;transition:.2s}
+.socials a:hover{background:var(--brand);color:#1e1e1e}
+.socials svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.foot-logo{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:var(--radius);padding:4px;margin-bottom:14px}
+.legal{border-top:1px solid rgba(255,255,255,.18);margin-top:44px;padding-top:22px;font-size:15px;color:#a5a5a5;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.wa{position:fixed;right:20px;bottom:20px;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);text-decoration:none;font-size:26px;z-index:90}
+
+.menu-toggle{display:none;background:#232323;color:#fff;border:0;border-radius:999px;padding:9px 20px;font-weight:600;cursor:pointer;font-family:inherit;font-size:17px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .hd{grid-template-columns:1fr auto;align-items:center}
+  .hd-right{display:contents}
+  .top-row{grid-column:1 / -1;order:3;width:100%}
+  .search{flex:1;width:auto}
+  .menu-toggle{display:block}
+  nav.main{grid-column:1 / -1;order:4;display:none;width:100%;padding-bottom:16px}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:0}
+  nav.main > ul > li{border-bottom:1px solid var(--line)}
+  nav.main > ul > li > button{width:100%;text-align:left;padding:14px 4px}
+  nav.main > ul > li.open > button::after{display:none}
+  .mega{position:static;box-shadow:none;margin:0 -24px}
+  .mega-in{grid-template-columns:1fr;gap:10px;padding:20px 24px 28px;width:100%}
+  .mega .close{display:none}
+  .brand img{width:56px;height:56px}
+  .brand-name{font-size:16px}
+  nav.main > ul > li > a{padding:14px 4px}
+  nav.main ul{justify-content:flex-start}
+  .pathband-in{padding-top:44px}
+  .tabrow{flex-direction:column;gap:6px;margin-bottom:0;padding-bottom:0}
+  .tabrow button{min-width:0;border-radius:10px;padding:14px 20px}
+  .tabrow button[aria-selected="true"]::after{display:none}
+  .pathband{border-bottom-width:5px}
+  .hcards{grid-template-columns:1fr;gap:20px}
+  .about,.cbp .wrap{grid-template-columns:1fr}
+  .cards-4{grid-template-columns:repeat(2,1fr)}
+  .aud{grid-template-columns:repeat(2,1fr)}
+  .adv-grid{grid-template-columns:repeat(3,1fr)}
+  .res-grid{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+  .proof .wrap{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  body{font-size:17px}
+  section{padding:60px 0}
+  .search{width:100%}
+  .top-row{flex-wrap:wrap}
+  .cards-4,.res-grid,.foot,.aud{grid-template-columns:1fr}
+  .adv-grid{grid-template-columns:repeat(2,1fr)}
+}
+/* ---------- hero slider ---------- */
+.slider{position:relative;background:#1d1d1d;color:#fff;border-bottom:5px solid var(--brand)}
+.slides{position:relative;height:clamp(500px,74vh,680px)}
+.slide{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
+.slide.is-active{opacity:1;visibility:visible;transition-delay:0s}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,14,14,.88) 0%,rgba(14,14,14,.66) 48%,rgba(14,14,14,.2) 100%)}
+.slide-in{position:relative;z-index:2}
+.slide-copy{max-width:700px}
+.slide h2{color:#fff;font-size:clamp(30px,4.2vw,50px);margin-bottom:18px}
+.slide p{font-size:clamp(18px,1.6vw,21px);color:#f0f0f0;margin-bottom:28px;max-width:600px}
+.slide-cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn-ghost{background:rgba(0,0,0,.25);border-color:#fff;color:#fff}
+.btn-ghost:hover{background:#fff;color:#1e1e1e}
+
+/* ---------- video ---------- */
+.film{background:#232323;color:#fff;border-bottom:5px solid var(--brand)}
+.film .section-head{max-width:900px;margin-inline:auto;text-align:center;margin-bottom:32px}
+.film h2{color:#fff}
+.film .section-head p{color:#e3e3e3}
+.video-frame{max-width:960px;margin-inline:auto;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.video-frame iframe{width:100%;height:100%;border:0;display:block}
+.video-link{text-align:center;margin-top:28px}
+
+/* ---------- misc ---------- */
+.tag{text-transform:none;letter-spacing:.02em;font-size:14px}
+.tag.n{color:#fff}
+nav.main > ul > li > button,nav.main > ul > li > a{line-height:1.55}
+.brand-name span{white-space:nowrap}
+.cbp-sub{color:#fff;font-size:24px;margin-bottom:16px}
+.band .band-p{font-size:20px;max-width:640px;margin-top:8px}
+.adv{padding:0;overflow:hidden}
+.adv img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 15%;background:#fff}
+.adv h3{padding:16px 12px 18px;margin:0}
+@media (max-width:1100px){@media (max-width:620px){.slides{height:600px}.slide::before{background:rgba(14,14,14,.72)}.hd{column-gap:10px}.brand{gap:10px}.brand img{width:48px;height:48px}.brand-name{font-size:min(13px,3.1vw)}.menu-toggle{padding:9px 14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="site" id="top">
+  <div class="wrap hd">
+    <a class="brand" href="index.html" aria-label="The Institute of Business Psychology of Nigeria, home">
+      <img src="assets/logo.png" alt="IBP logo" width="72" height="72">
+      <span class="brand-name"><span>The Institute of Business</span><span>Psychology of Nigeria</span></span>
+    </a>
+
+    <div class="hd-right">
+      <div class="top-row">
+        <form class="search" role="search" action="search-results.html" method="get" autocomplete="off">
+          <input type="search" name="q" placeholder="Search site" aria-label="Search site">
+          <button type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+          </button>
+        </form>
+        <a class="btn btn-fill" href="application-form.html">Apply now</a>
+      </div>
+
+      <button class="menu-toggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+
+      <nav class="main" id="mainnav" aria-label="Main">
+        <ul>
+
+          <li class="has-mega">
+            <button aria-expanded="false">About Us</button>
+            <div class="mega"><div class="wrap mega-in">
+              <div>
+                <h2>About Us</h2>
+                <p class="desc">IBP advances Business Psychology as an interdisciplinary field to improve workplace and organisational performance.</p>
+                <a class="btn btn-fill" href="about-us.html">About IBP <span class="arr"></span></a>
+              </div>
+              <ul>
+                <li><a href="about-us.html">About IBP</a></li>
+                <li><a href="presidents-message.html">President’s message</a></li>
+                <li><a href="our-history-2.html">Our history</a></li>
+                <li><a href="who-we-are.html">Who we are</a></li>
+              </ul>
+              <ul>
+                <li><a href="board-members-2.html">Board members</a></li>
+                <li><a href="index.html#advisors">International advisory members</a></li>
+                <li><a href="domains-of-practice-2.html">Domains of practice</a></li>
+                <li><a href="contact-ibp.html">Contact IBP</a></li>
+              </ul>
+              <button class="close" type="button">Close <b>×</b></button>
+            </div></div>
+          </li>
+
+          <li class="has-mega">
+            <button aria-expanded="false">Membership</button>
+            <div class="mega"><div class="wrap mega-in">
+              <div>
+                <h2>Membership</h2>
+                <p class="desc">Whether you are a seasoned professional, emerging expert, or just beginning your journey in business psychology, we offer a membership path tailored to your career stage.</p>
+                <a class="btn btn-fill" href="membership.html">Membership categories <span class="arr"></span></a>
+              </div>
+              <ul>
+                <li><a href="membership.html">Membership categories</a></li>
+                <li><a href="benefits-of-ibp.html">Benefits of IBP</a></li>
+                <li><a href="application-form.html">Application form</a></li>
+              </ul>
+              <ul>
+                <li><a href="membership.html#member-fellow">Fellow Membership (FIBP)</a></li>
+                <li><a href="membership.html#member-full">Full Membership (MIBP)</a></li>
+                <li><a href="membership.html#member-associate">Associate Membership (AIBP)</a></li>
+                <li><a href="membership.html#member-graduate">Graduate Member (GIBP)</a></li>
+              </ul>
+              <button class="close" type="button">Close <b>×</b></button>
+            </div></div>
+          </li>
+
+          <li class="has-mega">
+            <button aria-expanded="false">CBPsychol®</button>
+            <div class="mega"><div class="wrap mega-in">
+              <div>
+                <h2>CBPsychol®</h2>
+                <p class="desc">The Certified Business Psychologist (CBPsychol®) designation is awarded through a structured, assessment-based process designed to ensure professional competence, ethical practice, and real-world application.</p>
+                <a class="btn btn-fill" href="level-7-qualification.html">Explore CBPsychol® <span class="arr"></span></a>
+              </div>
+              <ul>
+                <li><a href="level-7-qualification.html">CBPsychol®</a></li>
+                <li><a href="qualifications.html">CBPsychol® Conversion Programme</a></li>
+                <li><a href="nysc-programme.html">NYSC Programme</a></li>
+              </ul>
+              <ul>
+                <li><a href="assets/governor.pdf">CBPsychol® Governance &amp; Certification Framework (PDF)</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+              </ul>
+              <button class="close" type="button">Close <b>×</b></button>
+            </div></div>
+          </li>
+
+          <li class="has-mega">
+            <button aria-expanded="false">Consulting Services</button>
+            <div class="mega"><div class="wrap mega-in">
+              <div>
+                <h2>Consulting Services</h2>
+                <p class="desc">Our consulting practice bridges behavioural science with business performance, empowering leaders to create psychologically healthy, inclusive, and high-performing workplaces.</p>
+                <a class="btn btn-fill" href="mailto:consultingservices@theibpnigeria.org">Book a consultation <span class="arr"></span></a>
+              </div>
+              <ul>
+                <li><a href="consulting-services.html#consult-value">Strategic Value Creation and Innovation</a></li>
+                <li><a href="consulting-services.html#consult-engagement">Workplace Engagement &amp; Behavioural Consulting</a></li>
+                <li><a href="consulting-services.html#consult-leadership">Leadership Development &amp; Coaching</a></li>
+                <li><a href="consulting-services.html#consult-diversity">Diversity, Inclusion &amp; Cultural Transformation</a></li>
+              </ul>
+              <ul>
+                <li><a href="consulting-services.html#consult-consumer">Consumer and Market Psychology</a></li>
+                <li><a href="consulting-services.html#consult-ethics">Ethical Practice &amp; Governance Consulting</a></li>
+                <li><a href="consulting-services.html#consult-research">Organisational Research &amp; Data Interpretation</a></li>
+              </ul>
+              <button class="close" type="button">Close <b>×</b></button>
+            </div></div>
+          </li>
+
+          <li><a href="centres.html">Reciprocal Arrangement</a></li>
+          <li><a href="career-opportunities.html">Career Opportunities</a></li>
+          <li><a href="faq.html">Faq</a></li>
+
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+<h1 class="sr-only">The Institute of Business Psychology of Nigeria</h1>
+
+<!-- HERO SLIDER -->
+<div class="slider" role="region" aria-roledescription="carousel" aria-label="Highlights from IBP Nigeria">
+  <div class="slides" id="slides" aria-live="off">
+
+    <article class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5">
+      <img src="assets/1.jpg" alt="" fetchpriority="high">
+      <div class="wrap slide-in"><div class="slide-copy">
+        <h2>Business Psychology that improves workplace performance</h2>
+        <p>IBP advances Business Psychology as an interdisciplinary field that integrates psychology, management, leadership, organisational behaviour, behavioural economics, coaching psychology and evidence-based management.</p>
+        <div class="slide-cta"><a class="btn btn-fill" href="about-us.html">About IBP <span class="arr"></span></a><a class="btn btn-ghost" href="application-form.html">Apply now</a></div>
+      </div></div>
+    </article>
+
+    <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true">
+      <img src="assets/2.jpg" alt="" loading="lazy">
+      <div class="wrap slide-in"><div class="slide-copy">
+        <h2>The foremost Business Psychology Institute in Africa, respected across the world</h2>
+        <p>This is our vision. Become part of it as a member of the Institute of Business Psychology of Nigeria.</p>
+        <div class="slide-cta"><a class="btn btn-fill" href="application-form.html">Apply now <span class="arr"></span></a><a class="btn btn-ghost" href="membership.html">Membership categories</a></div>
+      </div></div>
+    </article>
+
+    <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true">
+      <img src="assets/3.jpg" alt="" loading="lazy">
+      <div class="wrap slide-in"><div class="slide-copy">
+        <h2>Bridging behavioural science with business performance</h2>
+        <p>We apply evidence-based psychological principles to help organisations solve complex human and strategic challenges.</p>
+        <div class="slide-cta"><a class="btn btn-fill" href="consulting-services.html">Consulting Services <span class="arr"></span></a><a class="btn btn-ghost" href="mailto:consultingservices@theibpnigeria.org">Book a consultation</a></div>
+      </div></div>
+    </article>
+
+    <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true">
+      <img src="assets/4.jpg" alt="" loading="lazy">
+      <div class="wrap slide-in"><div class="slide-copy">
+        <h2>Join a network of forward-thinking professionals</h2>
+        <p>From Graduate to Fellow, find the membership path that fits your career stage, with recognition through post-nominal titles.</p>
+        <div class="slide-cta"><a class="btn btn-fill" href="membership.html">Membership categories <span class="arr"></span></a><a class="btn btn-ghost" href="benefits-of-ibp.html">Benefits of IBP</a></div>
+      </div></div>
+    </article>
+
+    <article class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true">
+      <img src="assets/5.jpg" alt="" loading="lazy">
+      <div class="wrap slide-in"><div class="slide-copy">
+        <h2>Become a Certified Business Psychologist</h2>
+        <p>The CBPsychol® designation is awarded through a structured, assessment-based process that recognises professional competence, ethical practice and real-world application.</p>
+        <div class="slide-cta"><a class="btn btn-fill" href="level-7-qualification.html">Explore CBPsychol® <span class="arr"></span></a><a class="btn btn-ghost" href="qualifications.html">CBPsychol® Conversion Programme</a></div>
+      </div></div>
+    </article>
+
+  </div>
+
+</div>
+
+<!-- SERVICES AND PROGRAMMES (tabs) -->
+<div class="pathband">
+  <div class="wrap pathband-in">
+    <h2>Our Services and Programmes</h2>
+    <p>Whether you want to strengthen leadership in your organisation, earn the CBPsychol® designation or begin your journey in business psychology, IBP Nigeria has a path for you.</p>
+    <div class="tabrow" role="tablist" aria-label="Choose a path">
+      <button role="tab" id="t1" aria-selected="true" aria-controls="p1">Consulting Services</button>
+      <button role="tab" id="t2" aria-selected="false" aria-controls="p2">CBPsychol® Certification</button>
+      <button role="tab" id="t3" aria-selected="false" aria-controls="p3">Membership &amp; Careers</button>
+    </div>
+  </div>
+</div>
+
+<div class="helpzone">
+  <div class="wrap">
+    <div class="panel active" id="p1" role="tabpanel" aria-labelledby="t1">
+      <p>We apply evidence-based psychological principles to help organisations solve complex human and strategic challenges.</p>
+      <div class="hcards">
+        <article class="hcard"><h3>Leadership Development &amp; Coaching</h3><p>Psychometric leadership profiling, executive coaching programmes and strategic planning with behavioural alignment.</p><a class="btn btn-fill" href="consulting-services.html#consult-leadership">Leadership coaching <span class="arr"></span></a></article>
+        <article class="hcard"><h3>Workplace Engagement &amp; Behavioural Consulting</h3><p>Employee engagement assessments, change readiness diagnostics and behavioural consulting interventions.</p><a class="btn btn-fill" href="consulting-services.html#consult-engagement">Workplace engagement <span class="arr"></span></a></article>
+        <article class="hcard"><h3>Organisational Research &amp; Data Interpretation</h3><p>Survey design and analysis, workforce data analytics and research-for-policy or strategy advisory.</p><a class="btn btn-fill" href="mailto:consultingservices@theibpnigeria.org">Book a consultation <span class="arr"></span></a></article>
+      </div>
+    </div>
+
+    <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+      <p>The Certified Business Psychologist (CBPsychol®) designation is awarded through a structured, assessment-based process.</p>
+      <div class="hcards">
+        <article class="hcard"><h3>CBPsychol® Conversion Programme</h3><p>Complete the CBPsychol® modules, then submit a professional portfolio and evidence of applied practice.</p><a class="btn btn-fill" href="qualifications.html">View programme <span class="arr"></span></a></article>
+        <article class="hcard"><h3>NYSC Programme</h3><p>A Professional Certificate in Business Psychology for NYSC members and recent graduates, with Graduate Membership (GIBP) on completion.</p><a class="btn btn-fill" href="nysc-programme.html">Find out more <span class="arr"></span></a></article>
+        <article class="hcard"><h3>Governance &amp; Certification Framework</h3><p>Read the CBPsychol® Governance &amp; Certification Framework.</p><a class="btn btn-fill" href="assets/governor.pdf">Download PDF <span class="arr"></span></a></article>
+      </div>
+    </div>
+
+    <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+      <p>Join a network of forward-thinking professionals and find the membership path that fits your career stage.</p>
+      <div class="hcards">
+        <article class="hcard"><h3>Membership Categories</h3><p>Graduate, Associate, Full or Fellow: find the category that fits your experience and aspirations.</p><a class="btn btn-fill" href="membership.html#levels">Levels of membership <span class="arr"></span></a></article>
+        <article class="hcard"><h3>Benefits of IBP</h3><p>Professional letters after your name, networking, publications, workshops and a job register listing.</p><a class="btn btn-fill" href="benefits-of-ibp.html">Benefits of IBP <span class="arr"></span></a></article>
+        <article class="hcard"><h3>Career Opportunities</h3><p>Explore roles such as Human Resources Executive, Market Research Analyst and Corporate Consultant.</p><a class="btn btn-fill" href="career-opportunities.html">Career Opportunities <span class="arr"></span></a></article>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROOF STRIP -->
+<div class="proof">
+  <div class="wrap">
+    <div><strong>4</strong><span>levels of membership, from Graduate to Fellow</span></div>
+    <div><strong>10</strong><span>domains of practice</span></div>
+    <div><strong>7</strong><span>core consulting areas</span></div>
+    <div><strong>2</strong><span>registered offices: Lagos and Abuja</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About IBP</h2>
+      <p>IBP advances Business Psychology as an interdisciplinary field that integrates psychology, management, leadership, organisational behaviour, behavioural economics, coaching psychology, and evidence-based management to improve workplace and organisational performance.</p>
+      <div class="tags">
+        <span class="chip">Psychology</span><span class="chip">Management</span><span class="chip">Leadership</span>
+        <span class="chip">Organisational behaviour</span><span class="chip">Behavioural economics</span>
+        <span class="chip">Coaching psychology</span><span class="chip">Evidence-based management</span>
+      </div>
+      <a class="btn btn-fill" href="about-us.html">About IBP <span class="arr"></span></a>
+    </div>
+    <div class="vision">
+      <small>Our vision</small>
+      <p>To be the foremost Business Psychology Institute in Africa, respected across the World.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="film" id="video">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Understanding Human Behaviour at Work</h2>
+      <p>Institute of Business Psychology (IBP), Nigeria</p>
+    </div>
+    <div class="video-frame">
+      <iframe id="ytframe" src="https://www.youtube.com/embed/EC5Nicjyl-k?enablejsapi=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Institute of Business Psychology (IBP), Nigeria: video" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <p class="video-link"><a class="btn btn-gold" href="https://youtu.be/EC5Nicjyl-k" target="_blank" rel="noopener">Watch on YouTube <span class="arr"></span></a></p>
+  </div>
+</section>
+
+<!-- DOMAINS -->
+<section class="alt" id="domains">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Domains of practice</h2>
+    </div>
+    <div class="grid-5">
+      <div class="card domain"><i>01</i>General Business Psychology</div>
+      <div class="card domain"><i>02</i>Organisational Development and Workplace Behaviour</div>
+      <div class="card domain"><i>03</i>Professional Ethics and Psychological Governance</div>
+      <div class="card domain"><i>04</i>Marketing Psychology and Consumer Behaviour</div>
+      <div class="card domain"><i>05</i>Change Management and Diversity, Equity &amp; Inclusion (DEI)</div>
+      <div class="card domain"><i>06</i>Strategic Business Design and Value Creation</div>
+      <div class="card domain"><i>07</i>Applied Research and Evidence-Based Practice</div>
+      <div class="card domain"><i>08</i>Organisational Consulting and HR Strategy</div>
+      <div class="card domain"><i>09</i>Executive Coaching and Leadership Development</div>
+      <div class="card domain"><i>10</i>Behavioural Economics and Strategic Decision Science</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO CAN APPLY -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>We welcome membership applications from a wide variety of people</h2>
+      <p>Are you:</p>
+    </div>
+    <div class="aud">
+      <div class="card"><b>▸</b>A fully qualified and practising business psychologist?</div>
+      <div class="card"><b>▸</b>An HR professional?</div>
+      <div class="card"><b>▸</b>A psychologist from another discipline who works in business?</div>
+      <div class="card"><b>▸</b>A manager with an interest in applying psychology to your workplace?</div>
+      <div class="card"><b>▸</b>A management consultant?</div>
+      <div class="card"><b>▸</b>An OD practitioner?</div>
+      <div class="card"><b>▸</b>A student in business or occupational psychology?</div>
+      <div class="card"><b>▸</b>Or simply someone who has an interest in people’s behaviour at work?</div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="alt" id="membership">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Levels of membership</h2>
+      <p>These categories of membership reflect our recognition of your expertise in the field of people’s life at work, and may have arisen from a wide variety of backgrounds.</p>
+    </div>
+    <div class="cards-4">
+      <article class="card mcard" id="member-graduate">
+        <h3>Graduate Member</h3><div class="post">GIBP</div>
+        <p>For recent graduates who have completed an academic programme in a relevant field and are looking to begin their professional development with IBP.</p>
+        <a class="btn btn-line" href="application-form.html">Apply now <span class="arr"></span></a>
+      </article>
+      <article class="card mcard" id="member-associate">
+        <h3>Associate Membership</h3><div class="post">AIBP</div>
+        <p>Open to early-career professionals, recent graduates, and aspiring specialists in business psychology, with up to 5 years of professional experience.</p>
+        <a class="btn btn-line" href="application-form.html">Apply now <span class="arr"></span></a>
+      </article>
+      <article class="card mcard" id="member-full">
+        <h3>Full Membership</h3><div class="post">MIBP</div>
+        <p>Awarded to experienced professionals actively applying business psychology, with 5–10 years of work experience and a recognised degree.</p>
+        <a class="btn btn-line" href="application-form.html">Apply now <span class="arr"></span></a>
+      </article>
+      <article class="card mcard" id="member-fellow">
+        <h3>Fellow Membership</h3><div class="post">FIBP</div>
+        <p>Reserved for distinguished professionals who have demonstrated exceptional contributions to the field, with a minimum of 15 years post-graduation experience.</p>
+        <a class="btn btn-line" href="application-form.html">Apply now <span class="arr"></span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CBPSYCHOL -->
+<section class="cbp" id="cbpsychol">
+  <div class="wrap">
+    <div>
+      <h2>Certified Business Psychologist (CBPsychol®)</h2>
+      <p>The CBPsychol® designation is awarded through a structured, assessment-based process designed to ensure professional competence, ethical practice, and real-world application.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-gold" href="level-7-qualification.html">Explore CBPsychol® <span class="arr"></span></a>
+        <a class="btn btn-line" href="assets/governor.pdf">Governance &amp; Certification Framework (PDF)</a>
+      </div>
+    </div>
+    <div>
+      <h3 class="cbp-sub">Membership benefits</h3>
+      <ul>
+        <li>Nationally recognised and trademarked credential</li>
+        <li>Enhanced credibility with employers, clients, and organisations</li>
+        <li>Use of the CBPsychol® designation on official documents and communications</li>
+        <li>Access to senior professional networks, policy forums, and CPD leadership tracks</li>
+        <li>Inclusion in the IBP registry of certified professionals</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULTING -->
+<section id="consulting">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Consulting Services</h2>
+      <p>Driving Sustainable Business Solutions Through Applied Psychology. Our consulting practice bridges behavioural science with business performance, empowering leaders to create psychologically healthy, inclusive, and high-performing workplaces.</p>
+    </div>
+    <div class="cons-grid">
+      <div class="card ccard" id="consult-value"><h3>Strategic Value Creation and Innovation</h3><p>Value alignment audits, behavioural strategy development and innovation psychology workshops.</p></div>
+      <div class="card ccard" id="consult-engagement"><h3>Workplace Engagement &amp; Behavioural Consulting</h3><p>Employee engagement assessments, change readiness diagnostics and behavioural consulting interventions.</p></div>
+      <div class="card ccard" id="consult-leadership"><h3>Leadership Development &amp; Coaching</h3><p>Psychometric leadership profiling, executive coaching programmes and strategic planning with behavioural alignment.</p></div>
+      <div class="card ccard" id="consult-diversity"><h3>Diversity, Inclusion &amp; Cultural Transformation</h3><p>Bias-awareness and inclusive leadership training, culture audits and inclusive policy design, and organisational change consulting.</p></div>
+      <div class="card ccard" id="consult-consumer"><h3>Consumer and Market Psychology</h3><p>Behavioural insights for branding and sales, consumer decision-making analysis and psychological market segmentation.</p></div>
+      <div class="card ccard" id="consult-ethics"><h3>Ethical Practice &amp; Governance Consulting</h3><p>Ethics training for HR and leadership, conflict of interest and compliance frameworks, and ethical leadership advisory.</p></div>
+      <div class="card ccard" id="consult-research"><h3>Organisational Research &amp; Data Interpretation</h3><p>Survey design and analysis, workforce data analytics and research-for-policy or strategy advisory.</p></div>
+    </div>
+    <div class="serve">
+      <strong>Who we serve:</strong>
+      <span class="chip">Private corporations and SMEs</span>
+      <span class="chip">Government ministries and public agencies</span>
+      <span class="chip">Educational institutions</span>
+      <span class="chip">NGOs and international development partners</span>
+    </div>
+    <p style="margin-top:28px"><a class="btn btn-fill" href="mailto:consultingservices@theibpnigeria.org">Book a consultation <span class="arr"></span></a></p>
+  </div>
+</section>
+
+<!-- ADVISORS -->
+<section class="alt" id="advisors">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>International advisory members</h2>
+    </div>
+    <div class="adv-grid">
+      <a class="card adv" href="dr-roger-bradburn.html"><img src="assets/roger.jpg" alt="" loading="lazy"><h3>Roger Bradburn</h3></a>
+      <a class="card adv" href="nigel-nicholson.html"><img src="assets/nigel.jpg" alt="" loading="lazy"><h3>Nigel Nicholson</h3></a>
+      <a class="card adv" href="professor-rob-briner.html"><img src="assets/rob.jpg" alt="" loading="lazy"><h3>Rob Briner</h3></a>
+      <a class="card adv" href="mervyn-pilley.html"><img src="assets/mervyn.jpg" alt="" loading="lazy"><h3>Mervyn Pilley</h3></a>
+      <a class="card adv" href="prof-chris-d-jacobs.html"><img src="assets/chris.jpg" alt="" loading="lazy"><h3>Chris D. Jacobs</h3></a>
+    </div>
+  </div>
+</section>
+
+<!-- SITE NAVIGATION -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Site navigation</h2>
+    </div>
+    <div class="res-grid">
+      <a class="card rcard" href="assets/governor.pdf"><span class="tag n">CBPsychol®</span><h3>CBPsychol® Governance &amp; Certification Framework (PDF)</h3><p>Download the framework for the CBPsychol® designation.</p><em>Download PDF ▸</em></a>
+      <a class="card rcard" href="nysc-programme.html"><span class="tag g">Programme</span><h3>NYSC Programme</h3><p>Professional Certificate in Business Psychology for NYSC members and recent graduates.</p><em>Find out more ▸</em></a>
+      <a class="card rcard" href="qualifications.html"><span class="tag">CBPsychol®</span><h3>CBPsychol® Conversion Programme</h3><p>The CBPsychol® assessment process, from the modules to the final interview.</p><em>View programme ▸</em></a>
+      <a class="card rcard" href="career-opportunities.html"><span class="tag g">Careers</span><h3>Career Opportunities</h3><p>Roles in human resources, marketing, consulting and more.</p><em>Read more ▸</em></a>
+      <a class="card rcard" href="centres.html"><span class="tag n">Reciprocal</span><h3>Reciprocal Arrangement</h3><p>Our arrangement with CIMS and the Center for Evidence-Based Management (CEBMa).</p><em>Read more ▸</em></a>
+      <a class="card rcard" href="faq.html"><span class="tag">Faq</span><h3>CBPsychol® Frequently Asked Questions</h3><p>Answers on who CBPsychol® is designed for and how competence is assessed.</p><em>Read the Faq ▸</em></a>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <div>
+      <h2>Why Join Us?</h2>
+      <p class="band-p">We fundamentally improve the financial viability of the IBP so that we can actively invest in activities that benefit our members.</p>
+    </div>
+    <a class="btn btn-gold" href="application-form.html">Register now <span class="arr"></span></a>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img class="foot-logo" src="assets/logo.png" alt="IBP logo" width="84" height="84" loading="lazy">
+        <h4>The Institute of Business Psychology of Nigeria</h4>
+        <p>Advancing Business Psychology as an interdisciplinary field, to improve workplace and organisational performance.</p>
+      </div>
+      <div>
+        <h4>Site navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="membership.html">Membership categories</a></li>
+          <li><a href="career-opportunities.html">Career opportunities</a></li>
+          <li><a href="about-us.html">About us</a></li>
+          <li><a href="contact-ibp.html">Contact us</a></li>
+          <li><a href="policies-and-procedures.html">Policies and privacy</a></li>
+          <li><a href="terms-and-conditions.html">Terms and conditions</a></li>
+          <li><a href="website-disclaimer.html">Website disclaimer</a></li>
+          <li><a href="about-cookies.html">About cookies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Registered office</h4>
+        <address><strong style="color:#fff">Lagos</strong><br>Suite 100, Rear Car Park Wing, 38 Opebi Road, Ikeja, Lagos</address>
+        <address><strong style="color:#fff">Abuja</strong><br>Apartment 4, Plot 104, Emmanuel Adiele Street, off Mike Akhigbe Road, Jabi, Abuja</address>
+        <p><a href="tel:+2347077157386">07077157386</a> | <a href="tel:+2349090472881">09090472881</a></p>
+      </div>
+      <div>
+        <h4>Follow us</h4>
+        <div class="socials">
+          <a href="https://web.facebook.com/Institute-of-Business-Psychology-Nigeria-269840127148335/" target="_blank" rel="noopener" aria-label="IBP Nigeria on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.linkedin.com/company/the-institute-of-business-psychology-nigeria/" target="_blank" rel="noopener" aria-label="IBP Nigeria on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://www.instagram.com/inst.bus_psych/" target="_blank" rel="noopener" aria-label="IBP Nigeria on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2013 – 2026 IBP Nigeria. All rights reserved.</span>
+      <span>Our Certified Business Psychology CBPsychol® is duly registered with the Ministry of Trade and Investment, Commercial Law Department Office</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/2347077157386" aria-label="Chat with us on WhatsApp">💬</a>
+
+<script>
+(function(){
+  /* hero tabs */
+  var tabs=document.querySelectorAll('.tabrow [role="tab"]');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){
+        x.setAttribute('aria-selected','false');
+        var p=document.getElementById(x.getAttribute('aria-controls'));
+        p.classList.remove('active');p.hidden=true;
+      });
+      t.setAttribute('aria-selected','true');
+      var panel=document.getElementById(t.getAttribute('aria-controls'));
+      panel.classList.add('active');panel.hidden=false;
+    });
+  });
+
+  /* mega menu: opens on hover (desktop) or click/tap/keyboard; one at a time */
+  var items=document.querySelectorAll('nav.main > ul > li.has-mega');
+  var desktop=window.matchMedia('(min-width:1101px)');
+  var timer;
+  function closeAll(){items.forEach(function(li){li.classList.remove('open');li.querySelector('button').setAttribute('aria-expanded','false')})}
+  function openItem(li){closeAll();li.classList.add('open');li.querySelector(':scope > button').setAttribute('aria-expanded','true')}
+  items.forEach(function(li){
+    var b=li.querySelector(':scope > button');
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var wasOpen=li.classList.contains('open');
+      if(desktop.matches){openItem(li);return}   /* desktop: hover already opened it, so a click keeps it open */
+      closeAll();
+      if(!wasOpen){openItem(li)}
+    });
+    li.addEventListener('mouseenter',function(){
+      if(!desktop.matches)return;
+      clearTimeout(timer);openItem(li);
+    });
+    li.addEventListener('mouseleave',function(){
+      if(!desktop.matches)return;
+      clearTimeout(timer);
+      timer=setTimeout(function(){li.classList.remove('open');b.setAttribute('aria-expanded','false')},180);
+    });
+    li.querySelector('.close').addEventListener('click',closeAll);
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest('.mega'))closeAll()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+
+  /* mobile menu */
+  var toggle=document.querySelector('.menu-toggle'),nav=document.getElementById('mainnav');
+  toggle.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open);
+  });
+})();
+</script>
+<script>
+(function(){
+  /* hero slider: autoplay only (no on-screen controls) */
+  var slider=document.querySelector('.slider');
+  if(slider){
+    var slides=[].slice.call(slider.querySelectorAll('.slide'));
+    var reduce=window.matchMedia('(prefers-reduced-motion:reduce)');
+    var i=0,timer=null,hold=false;
+    function show(n){
+      i=(n+slides.length)%slides.length;
+      slides.forEach(function(s,k){var on=k===i;s.classList.toggle('is-active',on);s.setAttribute('aria-hidden',on?'false':'true')});
+    }
+    function stop(){clearInterval(timer);timer=null}
+    function start(){stop();if(reduce.matches||hold||document.hidden)return;timer=setInterval(function(){show(i+1)},6500)}
+    slider.addEventListener('mouseenter',function(){hold=true;stop()});
+    slider.addEventListener('mouseleave',function(){hold=false;start()});
+    slider.addEventListener('focusin',function(){hold=true;stop()});
+    slider.addEventListener('focusout',function(){hold=false;start()});
+    document.addEventListener('visibilitychange',start);
+    start();
+  }
+
+  /* menu links that jump to a part of this page: close the open menu */
+  document.querySelectorAll('.mega a').forEach(function(a){
+    a.addEventListener('click',function(){
+      document.querySelectorAll('nav.main > ul > li.open').forEach(function(li){li.classList.remove('open')});
+      var nav=document.getElementById('mainnav');if(nav)nav.classList.remove('open');
+    });
+  });
+
+  /* video: plays (muted) when scrolled into view, pauses when scrolled away */
+  var frame=document.getElementById('ytframe');
+  if(frame){
+    if(/^https?:$/.test(location.protocol)){frame.src=frame.src+'&origin='+encodeURIComponent(location.origin)}
+    var player=null,ready=false,visible=false,reduceV=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    window.onYouTubeIframeAPIReady=function(){
+      player=new YT.Player(frame,{events:{onReady:function(){ready=true;if(visible&&!reduceV)player.playVideo()}}});
+    };
+    var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          visible=e.isIntersecting&&e.intersectionRatio>=.5;
+          if(!ready)return;
+          if(visible&&!reduceV)player.playVideo();else if(!visible)player.pauseVideo();
+        });
+      },{threshold:[0,.5,1]}).observe(frame);
+    }
+  }
+})();
+</script>
+</body>
+</html>

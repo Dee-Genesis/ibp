@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board Members | The Institute of Business Psychology of Nigeria</title>
+<meta name="description" content="Meet the president, registrar and board members of the Institute of Business Psychology of Nigeria (IBP).">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10243b;
+  --ink-2:#1b3a5c;
+  --brand:#c9971c;
+  --brand-dark:#a97c0e;
+  --brand-deep:#6e5008;
+  --brand-text:#85600a;
+  --gold:#f0c24a;
+  --grey:#efefef;
+  --grey-2:#dcdcdc;
+  --line:#d9d9d9;
+  --text:#2b2b2b;
+  --muted:#5b5b5b;
+  --radius:10px;
+  --shadow:0 3px 8px rgba(0,0,0,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+.ccard:target,.mcard:target{box-shadow:0 0 0 3px var(--gold)}
+body{font-family:'Mukta',system-ui,sans-serif;color:var(--text);background:#fff;line-height:1.55;font-size:18px;border-top:3px solid #2b2b2b}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:800;color:#1e1e1e;line-height:1.15;letter-spacing:-.01em}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:8px;z-index:200;font-weight:700}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--brand-dark);outline-offset:3px}
+
+/* ---------- buttons (fully rounded pills) ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:18px;border:1px solid transparent;cursor:pointer;transition:.2s;font-family:inherit;line-height:1.3}
+.btn-fill{background:var(--brand);color:#1e1e1e;box-shadow:var(--shadow)}
+.btn-fill:hover{background:#232323;color:#fff}
+.btn-line{background:#fff;border-color:var(--brand);color:var(--brand-text);box-shadow:var(--shadow)}
+.btn-line:hover{background:var(--brand);color:#1e1e1e}
+.btn-gold{background:var(--gold);color:#1e1e1e;box-shadow:var(--shadow)}
+.btn-gold:hover{background:#fff}
+.btn .arr{width:0;height:0;border-left:7px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+
+/* ---------- header ---------- */
+header.site{background:#fff;position:sticky;top:0;z-index:100}
+.hd{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center;padding-top:10px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;padding-bottom:8px;min-width:0}
+.brand img{width:72px;height:72px;object-fit:contain;flex:none}
+.brand-name{display:flex;flex-direction:column;font-family:'Montserrat',sans-serif;font-weight:800;font-size:21px;line-height:1.2;letter-spacing:-.01em;color:#1e1e1e}
+.hd-right{display:contents}
+.hd .top-row{justify-self:end;margin-bottom:8px}
+nav.main{grid-column:1 / -1}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top-row{display:flex;gap:14px;align-items:center}
+.search{display:flex;border:1px solid #cfcfcf;border-radius:999px;overflow:hidden;background:#fff;width:300px}
+.search input{flex:1;border:0;padding:9px 16px;font-family:inherit;font-size:18px;color:var(--text);min-width:0;background:transparent}
+.search input:focus{outline:none}
+.search:focus-within{border-color:var(--brand);box-shadow:0 0 0 2px rgba(201,151,28,.35)}
+.search button{background:var(--brand);border:0;width:46px;cursor:pointer;display:grid;place-items:center}
+.search button:hover{background:#232323}
+.search button:hover svg{stroke:#fff}
+.search svg{width:20px;height:20px;stroke:#1e1e1e;fill:none;stroke-width:2.6;stroke-linecap:round}
+.top-row .btn{padding:7px 22px}
+
+nav.main ul{list-style:none;display:flex;gap:6px;justify-content:space-between}
+nav.main > ul > li > button{position:relative;display:block;background:none;border:0;cursor:pointer;font-family:inherit;font-size:18px;color:var(--text);padding:6px 14px 16px;z-index:3}
+nav.main > ul > li > a{display:block;font-size:18px;color:var(--text);text-decoration:none;padding:6px 14px 16px}
+nav.main > ul > li > a:hover{color:var(--brand-text)}
+nav.main > ul > li > button:hover,nav.main > ul > li.open > button{color:var(--brand-text)}
+nav.main > ul > li.open > button::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border-left:11px solid transparent;border-right:11px solid transparent;border-top:11px solid #fff;margin-top:0}
+
+/* ---------- mega menu ---------- */
+.mega{display:none;position:absolute;left:0;right:0;top:100%;background:var(--grey);z-index:2;box-shadow:0 14px 24px rgba(0,0,0,.12)}
+li.open > .mega{display:block}
+.mega-in{display:grid;grid-template-columns:1.05fr 1.2fr 1.2fr;gap:56px;padding:34px 0 46px;position:relative}
+.mega h2{font-size:34px;margin-bottom:14px}
+.mega .desc{font-size:19px;line-height:1.6;margin-bottom:22px;color:#2b2b2b}
+.mega .close{position:absolute;right:0;top:12px;background:none;border:0;font-family:inherit;font-size:19px;cursor:pointer;color:#2b2b2b;display:flex;gap:10px;align-items:center}
+.mega .close b{font-size:26px;line-height:1;font-weight:700}
+nav.main .mega ul{display:block;gap:0;padding-top:20px}
+.mega li{border-bottom:1px solid var(--line)}
+.mega li a{display:block;position:relative;padding:12px 8px 12px 32px;text-decoration:none;font-size:19px;color:#2b2b2b}
+.mega li a::before{content:"";position:absolute;left:8px;top:50%;margin-top:-6px;border-left:7px solid var(--brand);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.mega li a:hover{color:var(--brand-text)}
+.mega li.sub a{padding-left:62px;color:#6b6b6b;font-size:18px}
+.mega li.sub a::before{left:38px;border-left-color:#8a8a8a}
+nav.main .mega ul + ul{padding-top:20px}
+
+/* ---------- hero ---------- */
+.pathband{background:linear-gradient(180deg,#1d1d1d 0%,#232323 100%);color:#fff;position:relative;overflow:hidden;border-bottom:5px solid var(--brand)}
+.pathband::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,var(--gold) 2.2px,transparent 2.8px);background-size:20px 20px;opacity:.75;-webkit-mask-image:linear-gradient(90deg,#000 0,transparent 26%,transparent 74%,#000 100%);mask-image:linear-gradient(90deg,#000 0,transparent 26%,transparent 74%,#000 100%)}
+.pathband::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 50% 30%,rgba(201,151,28,.30),transparent 70%)}
+.pathband-in{position:relative;z-index:1;text-align:center;padding:56px 0 0}
+.pathband h2{color:#fff;font-size:clamp(34px,4.6vw,52px);margin-bottom:16px}
+.pathband p{max-width:760px;margin:0 auto 40px;font-size:20px;color:#e9e9e9}
+.tabrow{display:flex;justify-content:center;gap:10px;margin-bottom:-5px;position:relative}
+.tabrow button{font-family:'Montserrat',sans-serif;font-weight:800;font-size:19px;color:#fff;background:var(--brand-deep);border:0;border-radius:10px 10px 0 0;padding:16px 34px;min-width:290px;cursor:pointer;position:relative}
+.tabrow button[aria-selected="true"]{background:var(--brand);color:#1e1e1e}
+.tabrow button[aria-selected="true"]::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:5px;border-left:15px solid transparent;border-right:15px solid transparent;border-top:14px solid var(--brand);z-index:5}
+.tabrow button:hover{background:var(--brand-dark)}
+.tabrow button[aria-selected="true"]:hover{background:var(--brand);color:#1e1e1e}
+
+/* hero tab panels */
+.helpzone{background:linear-gradient(180deg,#d6d6d6 0%,#efefef 100%);padding:54px 0 64px}
+.panel{display:none;text-align:center}
+.panel.active{display:block}
+.panel > p{font-size:20px;color:#1e1e1e;margin-bottom:34px;max-width:780px;margin-inline:auto}
+.hcards{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;text-align:center}
+.hcard{background:#fff;border:1px solid var(--brand);border-radius:var(--radius);padding:28px 26px 30px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hcard h3{font-size:24px}
+.hcard p{font-size:18px;color:#3d3d3d;flex:1}
+
+/* ---------- sections ---------- */
+section{padding:84px 0}
+.alt{background:var(--grey)}
+.section-head{max-width:760px;margin-bottom:44px}
+.section-head h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+.section-head p{color:var(--muted);font-size:20px}
+.eyebrow{display:inline-block;text-transform:uppercase;letter-spacing:.14em;font-size:14px;font-weight:700;color:var(--brand-text);margin-bottom:12px}
+
+/* proof strip */
+.proof{background:#fff;border-bottom:1px solid var(--line)}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:40px 0;text-align:center}
+.proof strong{display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:52px;color:var(--brand-text);line-height:1}
+.proof span{font-size:18px;color:var(--muted)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}
+.chip{background:#fff;border:1px solid var(--brand);padding:4px 16px;border-radius:999px;font-size:16px;font-weight:500;color:var(--brand-text)}
+.vision{background:#232323;color:#fff;border-radius:var(--radius);padding:46px;border-bottom:5px solid var(--brand);position:relative}
+.vision small{color:var(--gold);text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:14px}
+.vision p{font-family:'Montserrat',sans-serif;font-weight:800;font-size:28px;line-height:1.3;margin-top:16px;color:#fff}
+
+/* shared bordered card */
+.card{background:#fff;border:1px solid var(--brand);border-radius:var(--radius)}
+
+.grid-5{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.domain{padding:22px 20px;font-weight:600;color:#1e1e1e;display:flex;flex-direction:column;gap:12px;transition:.2s;font-size:18px;line-height:1.35}
+.domain:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.domain i{font-style:normal;font-family:'Montserrat',sans-serif;font-weight:800;font-size:22px;color:var(--brand-text)}
+
+.aud{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.aud div{padding:20px;font-weight:500;color:#1e1e1e;display:flex;gap:12px;align-items:flex-start;line-height:1.4}
+.aud b{color:var(--brand-text)}
+
+.cards-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.mcard{padding:30px 24px 26px;display:flex;flex-direction:column;position:relative}
+.mcard.featured{border-width:2px;box-shadow:var(--shadow)}
+.mcard .badge{position:absolute;top:-14px;left:24px;background:var(--brand);color:#1e1e1e;font-size:13px;font-weight:700;padding:3px 14px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
+.mcard h3{font-size:24px}
+.mcard .post{color:var(--brand-text);font-weight:700;margin:2px 0 12px}
+.mcard p{font-size:17px;color:var(--muted);flex:1;margin-bottom:20px}
+.mcard .fee{font-family:'Montserrat',sans-serif;font-weight:800;font-size:30px;color:#1e1e1e;margin:18px 0 16px}
+.mcard .fee small{display:block;font-family:'Mukta';font-weight:500;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* cbpsychol */
+.cbp{background:#232323;color:#fff;border-bottom:5px solid var(--brand)}
+.cbp .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.cbp h2{color:#fff;font-size:clamp(28px,3.4vw,40px);margin-bottom:16px}
+.cbp p{color:#e3e3e3;margin-bottom:26px;font-size:20px}
+.cbp ul{list-style:none;display:grid;gap:14px}
+.cbp li{border:1px solid var(--brand);background:rgba(201,151,28,.16);border-radius:var(--radius);padding:14px 18px 14px 50px;position:relative;font-size:18px}
+.cbp li::before{content:"";position:absolute;left:20px;top:22px;border-left:8px solid var(--gold);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.cbp .eyebrow{color:var(--gold)}
+
+/* consulting */
+.cons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.ccard{padding:24px}
+.ccard h3{font-size:20px;margin-bottom:8px}
+.ccard p{font-size:17px;color:var(--muted)}
+.serve{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* advisors */
+.adv-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.adv{text-align:center;text-decoration:none;padding:26px 14px}
+.adv .av{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;background:#232323;color:var(--gold);display:grid;place-items:center;font-family:'Montserrat',sans-serif;font-weight:800;font-size:28px;border:3px solid var(--brand)}
+.adv h3{font-size:19px;margin-bottom:2px}
+.adv span{font-size:16px;color:var(--muted)}
+.adv:hover{box-shadow:var(--shadow)}
+
+/* resources */
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rcard{padding:26px;text-decoration:none;transition:.2s;display:block}
+.rcard:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.tag{display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 12px;border-radius:999px;background:var(--brand);color:#1e1e1e;margin-bottom:12px}
+.tag.g{background:#fff;border:1px solid var(--brand);color:var(--brand-text)}
+.tag.n{background:#232323}
+.rcard h3{font-size:21px;margin-bottom:8px}
+.rcard p{font-size:17px;color:var(--muted);margin-bottom:14px}
+.rcard em{font-style:normal;color:var(--brand-text);font-weight:700}
+
+/* cta band */
+.band{background:var(--brand);padding:56px 0;color:#1e1e1e}
+.band .btn-gold{background:#232323;color:#fff}
+.band .btn-gold:hover{background:#fff;color:#1e1e1e}
+.band .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.band h2{color:#1e1e1e;font-size:clamp(26px,3vw,36px);max-width:640px}
+
+/* footer */
+footer{background:#232323;color:#d2d2d2;padding:64px 0 28px;font-size:17px}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1.3fr .7fr;gap:36px}
+footer h4{color:#fff;font-size:19px;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--gold)}
+footer address{font-style:normal;margin-bottom:14px}
+.socials{display:flex;gap:12px}
+.socials a{width:46px;height:46px;border:1px solid var(--brand);border-radius:50%;display:grid;place-items:center;color:#fff;transition:.2s}
+.socials a:hover{background:var(--brand);color:#1e1e1e}
+.socials svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.foot-logo{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:var(--radius);padding:4px;margin-bottom:14px}
+.legal{border-top:1px solid rgba(255,255,255,.18);margin-top:44px;padding-top:22px;font-size:15px;color:#a5a5a5;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.wa{position:fixed;right:20px;bottom:20px;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);text-decoration:none;font-size:26px;z-index:90}
+
+.menu-toggle{display:none;background:#232323;color:#fff;border:0;border-radius:999px;padding:9px 20px;font-weight:600;cursor:pointer;font-family:inherit;font-size:17px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .hd{grid-template-columns:1fr auto;align-items:center}
+  .hd-right{display:contents}
+  .top-row{grid-column:1 / -1;order:3;width:100%}
+  .search{flex:1;width:auto}
+  .menu-toggle{display:block}
+  nav.main{grid-column:1 / -1;order:4;display:none;width:100%;padding-bottom:16px}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:0}
+  nav.main > ul > li{border-bottom:1px solid var(--line)}
+  nav.main > ul > li > button{width:100%;text-align:left;padding:14px 4px}
+  nav.main > ul > li.open > button::after{display:none}
+  .mega{position:static;box-shadow:none;margin:0 -24px}
+  .mega-in{grid-template-columns:1fr;gap:10px;padding:20px 24px 28px;width:100%}
+  .mega .close{display:none}
+  .brand img{width:56px;height:56px}
+  .brand-name{font-size:16px}
+  nav.main > ul > li > a{padding:14px 4px}
+  nav.main ul{justify-content:flex-start}
+  .pathband-in{padding-top:44px}
+  .tabrow{flex-direction:column;gap:6px;margin-bottom:0;padding-bottom:0}
+  .tabrow button{min-width:0;border-radius:10px;padding:14px 20px}
+  .tabrow button[aria-selected="true"]::after{display:none}
+  .pathband{border-bottom-width:5px}
+  .hcards{grid-template-columns:1fr;gap:20px}
+  .about,.cbp .wrap{grid-template-columns:1fr}
+  .cards-4{grid-template-columns:repeat(2,1fr)}
+  .aud{grid-template-columns:repeat(2,1fr)}
+  .adv-grid{grid-template-columns:repeat(3,1fr)}
+  .res-grid{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+  .proof .wrap{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  body{font-size:17px}
+  section{padding:60px 0}
+  .search{width:100%}
+  .top-row{flex-wrap:wrap}
+  .cards-4,.res-grid,.foot,.aud{grid-template-columns:1fr}
+  .adv-grid{grid-template-columns:repeat(2,1fr)}
+}
+/* ---------- hero slider ---------- */
+.slider{position:relative;background:#1d1d1d;color:#fff;border-bottom:5px solid var(--brand)}
+.slides{position:relative;height:clamp(500px,74vh,680px)}
+.slide{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
+.slide.is-active{opacity:1;visibility:visible;transition-delay:0s}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,14,14,.88) 0%,rgba(14,14,14,.66) 48%,rgba(14,14,14,.2) 100%)}
+.slide-in{position:relative;z-index:2}
+.slide-copy{max-width:700px}
+.slide h2{color:#fff;font-size:clamp(30px,4.2vw,50px);margin-bottom:18px}
+.slide p{font-size:clamp(18px,1.6vw,21px);color:#f0f0f0;margin-bottom:28px;max-width:600px}
+.slide-cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn-ghost{background:rgba(0,0,0,.25);border-color:#fff;color:#fff}
+.btn-ghost:hover{background:#fff;color:#1e1e1e}
+
+/* ---------- video ---------- */
+.film{background:#232323;color:#fff;border-bottom:5px solid var(--brand)}
+.film .section-head{max-width:900px;margin-inline:auto;text-align:center;margin-bottom:32px}
+.film h2{color:#fff}
+.film .section-head p{color:#e3e3e3}
+.video-frame{max-width:960px;margin-inline:auto;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.video-frame iframe{width:100%;height:100%;border:0;display:block}
+.video-link{text-align:center;margin-top:28px}
+
+/* ---------- misc ---------- */
+.tag{text-transform:none;letter-spacing:.02em;font-size:14px}
+.tag.n{color:#fff}
+nav.main > ul > li > button,nav.main > ul > li > a{line-height:1.55}
+.brand-name span{white-space:nowrap}
+.cbp-sub{color:#fff;font-size:24px;margin-bottom:16px}
+.band .band-p{font-size:20px;max-width:640px;margin-top:8px}
+.adv{padding:0;overflow:hidden}
+.adv img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 15%;background:#fff}
+.adv h3{padding:16px 12px 18px;margin:0}
+@media (max-width:620px){.slides{height:600px}.slide::before{background:rgba(14,14,14,.72)}.hd{column-gap:10px}.brand{gap:10px}.brand img{width:48px;height:48px}.brand-name{font-size:min(13px,3.1vw)}.menu-toggle{padding:9px 14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- about page ---------- */
+.page-hero{position:relative;background:#1d1d1d;color:#fff;border-bottom:5px solid var(--brand);overflow:hidden}
+.page-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.page-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,14,14,.88) 0%,rgba(14,14,14,.66) 48%,rgba(14,14,14,.25) 100%)}
+.page-hero .wrap{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;min-height:clamp(320px,46vh,440px);padding:48px 0}
+.crumbs{font-size:16px;color:#e3e3e3;margin-bottom:14px}
+.crumbs a{text-decoration:none;color:var(--gold)}
+.crumbs a:hover{text-decoration:underline}
+.page-hero h1{color:#fff;font-size:clamp(36px,5vw,58px);margin-bottom:16px}
+.page-hero p{font-size:clamp(18px,1.6vw,21px);color:#f0f0f0;max-width:680px}
+nav.main > ul > li.current > button,nav.main > ul > li.current > a{color:var(--brand-text)}
+.lead{font-size:21px;color:#1e1e1e;margin-bottom:6px}
+@media (max-width:620px){.page-hero::before{background:rgba(14,14,14,.72)}}
+
+/* ---------- president's message ---------- */
+.msg{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:start}
+.pres{position:sticky;top:170px;overflow:hidden;text-align:center}
+.pres img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 15%;background:#fff}
+.pres div{padding:20px 18px 24px;border-top:5px solid var(--brand)}
+.pres h2{font-size:21px;margin-bottom:6px}
+.pres p{font-size:17px;color:var(--muted)}
+.msg-body p{font-size:20px;margin-bottom:22px;color:#2b2b2b}
+.msg-body p:first-of-type::first-letter{font-family:'Montserrat',sans-serif;font-weight:800;float:left;font-size:68px;line-height:.85;padding:6px 12px 0 0;color:var(--brand-text)}
+.sign{margin-top:34px;padding-top:22px;border-top:2px solid var(--brand);font-size:19px}
+.sign strong{display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:22px;color:#1e1e1e}
+@media (max-width:1100px){.msg{grid-template-columns:1fr;gap:36px}.pres{position:static;max-width:340px;margin-inline:auto}}
+
+/* ---------- our history ---------- */
+.hist{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+.hist p{font-size:20px;margin-bottom:20px}
+.hist figure{position:sticky;top:170px;border-radius:var(--radius);overflow:hidden;border-bottom:5px solid var(--brand);box-shadow:var(--shadow)}
+.hist figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.founded{display:inline-flex;align-items:baseline;gap:12px;margin-bottom:22px}
+.founded strong{font-family:'Montserrat',sans-serif;font-weight:800;font-size:56px;line-height:1;color:var(--brand-text)}
+.founded span{font-size:18px;color:var(--muted);max-width:180px;line-height:1.3}
+.recog{list-style:none;display:grid;gap:12px;margin:6px 0 22px}
+.recog li{border:1px solid var(--brand);border-radius:var(--radius);padding:12px 18px 12px 46px;position:relative;font-size:18px;background:#fff}
+.recog li::before{content:"";position:absolute;left:18px;top:19px;border-left:8px solid var(--brand);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.mandates{counter-reset:m}
+.mandates .domain{counter-increment:m}
+.mandates .domain::before{content:"0" counter(m);font-family:'Montserrat',sans-serif;font-weight:800;font-size:22px;color:var(--brand-text)}
+@media (max-width:1100px){.hist{grid-template-columns:1fr;gap:36px}.hist figure{position:static;order:-1;max-width:520px}.hist figure img{aspect-ratio:3/2}}
+
+/* ---------- who we are ---------- */
+.hist.flip{grid-template-columns:.8fr 1.2fr}
+.hist.flip figure img{aspect-ratio:1/1}
+.hist h3{font-size:26px;margin:30px 0 14px}
+.hist .lead{font-size:22px;color:#1e1e1e}
+@media (max-width:1100px){.hist.flip{grid-template-columns:1fr}}
+
+/* ---------- board members ---------- */
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+.bm{overflow:hidden;display:flex;flex-direction:column}
+.bm img,.bm .ph{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 15%;background:#fff;border-bottom:5px solid var(--brand)}
+.bm .ph{display:grid;place-items:center;background:#232323;color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:800;font-size:64px}
+.bm-body{padding:22px 22px 24px}
+.bm>.bm-body:first-child{border-top:5px solid var(--brand)}
+.bm .role{display:inline-block;background:var(--brand);color:#1e1e1e;font-size:14px;font-weight:700;padding:2px 14px;border-radius:999px;margin-bottom:12px}
+.bm h2,.bm h3{font-size:23px;margin-bottom:6px}
+.bm .cred{font-size:16px;font-weight:600;color:var(--brand-text);margin-bottom:12px}
+.bm p{font-size:17px;color:var(--muted);margin-bottom:12px}
+.bm ul{margin:0 0 12px 20px;font-size:17px;color:var(--muted)}
+.bm details{border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+.bm summary{cursor:pointer;font-weight:700;color:var(--brand-text);list-style:none}
+.bm summary::-webkit-details-marker{display:none}
+.bm summary::after{content:" ▸"}
+.bm details[open] summary::after{content:" ▾"}
+.bm details p,.bm details ul{margin-top:12px}
+@media (max-width:1100px){.board{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.board{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="site" id="top">
+  <div class="wrap hd">
+    <a class="brand" href="index.html" aria-label="The Institute of Business Psychology of Nigeria, home">
+      <img src="assets/logo.png" alt="IBP logo" width="72" height="72">
+      <span class="brand-name"><span>The Institute of Business</span><span>Psychology of Nigeria</span></span>
+    </a>
+
+    <div class="hd-right">
+      <div class="top-row">
+        <form class="search" role="search" action="search-results.html" method="get" autocomplete="off">
+          <input type="search" name="q" placeholder="Search site" aria-label="Search site">
+          <button type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+          </button>
+        </form>
+        <a class="btn btn-fill" href="application-form.html">Apply now</a>
+      </div>
+
+      <button class="menu-toggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+
+      <nav class="main" id="mainnav" aria-label="Main">
+        <ul>
+
+          <li class="has-mega current">
+            <button aria-expanded="false">About Us</button>
+            <div class="mega"><div class="wrap mega-in">
+              <div>
+                <h2>About Us</h2>
+                <p class="desc">IBP advances Business Psychology as an interdisciplinary field to improve workplace and organisational performance.</p>
+                <a class="btn btn-fill" href="about-us.html">About IBP <span class="arr"></span></a>
+              </div>
+              <ul>
+                <li><a href="about-us.html">About IBP</a></li>
+                <li><a href="presidents-message.html">President’s message</a></li>
+                <li><a href="our-history-2.html">Our history</a></li>
+                <li><a href="who-we-are.html">Who we are</a></li>
+              </ul>
+              <ul>
+                <li><a href="board-members-2.html">Board members</a></li>
+                <li><a href="index.html#advisors">International advisory members</a></li>
+                <li><a href="domains-of-practice-2.html">Domains of practice</a></li>
+                <li><a href="contact-ibp.html">Contact IBP</a></li>
+              </ul>
+              <button class="close" type="button">Close <b>×</b></button>
+            </div></div>
+          </li>
+
+          <li class="has-mega">
+            <button aria-expanded="false">Membership</button>
+            <div class="mega"><div class="wrap mega-in">
+              <div>
+                <h2>Membership</h2>
+                <p class="desc">Whether you are a seasoned professional, emerging expert, or just beginning your journey in business psychology, we offer a membership path tailored to your career stage.</p>
+                <a class="btn btn-fill" href="membership.html">Membership categories <span class="arr"></span></a>
+              </div>
+              <ul>
+                <li><a href="membership.html">Membership categories</a></li>
+                <li><a href="benefits-of-ibp.html">Benefits of IBP</a></li>
+                <li><a href="application-form.html">Application form</a></li>
+              </ul>
+              <ul>
+                <li><a href="membership.html#member-fellow">Fellow Membership (FIBP)</a></li>
+                <li><a href="membership.html#member-full">Full Membership (MIBP)</a></li>
+                <li><a href="membership.html#member-associate">Associate Membership (AIBP)</a></li>
+                <li><a href="membership.html#member-graduate">Graduate Member (GIBP)</a></li>
+              </ul>
+              <button class="close" type="button">Close <b>×</b></button>
+            </div></div>
+          </li>
+
+          <li class="has-mega">
+            <button aria-expanded="false">CBPsychol®</button>
+            <div class="mega"><div class="wrap mega-in">
+              <div>
+                <h2>CBPsychol®</h2>
+                <p class="desc">The Certified Business Psychologist (CBPsychol®) designation is awarded through a structured, assessment-based process designed to ensure professional competence, ethical practice, and real-world application.</p>
+                <a class="btn btn-fill" href="level-7-qualification.html">Explore CBPsychol® <span class="arr"></span></a>
+              </div>
+              <ul>
+                <li><a href="level-7-qualification.html">CBPsychol®</a></li>
+                <li><a href="qualifications.html">CBPsychol® Conversion Programme</a></li>
+                <li><a href="nysc-programme.html">NYSC Programme</a></li>
+              </ul>
+              <ul>
+                <li><a href="assets/governor.pdf">CBPsychol® Governance &amp; Certification Framework (PDF)</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+              </ul>
+              <button class="close" type="button">Close <b>×</b></button>
+            </div></div>
+          </li>
+
+          <li class="has-mega">
+            <button aria-expanded="false">Consulting Services</button>
+            <div class="mega"><div class="wrap mega-in">
+              <div>
+                <h2>Consulting Services</h2>
+                <p class="desc">Our consulting practice bridges behavioural science with business performance, empowering leaders to create psychologically healthy, inclusive, and high-performing workplaces.</p>
+                <a class="btn btn-fill" href="mailto:consultingservices@theibpnigeria.org">Book a consultation <span class="arr"></span></a>
+              </div>
+              <ul>
+                <li><a href="index.html#consult-value">Strategic Value Creation and Innovation</a></li>
+                <li><a href="index.html#consult-engagement">Workplace Engagement &amp; Behavioural Consulting</a></li>
+                <li><a href="index.html#consult-leadership">Leadership Development &amp; Coaching</a></li>
+                <li><a href="index.html#consult-diversity">Diversity, Inclusion &amp; Cultural Transformation</a></li>
+              </ul>
+              <ul>
+                <li><a href="index.html#consult-consumer">Consumer and Market Psychology</a></li>
+                <li><a href="index.html#consult-ethics">Ethical Practice &amp; Governance Consulting</a></li>
+                <li><a href="index.html#consult-research">Organisational Research &amp; Data Interpretation</a></li>
+              </ul>
+              <button class="close" type="button">Close <b>×</b></button>
+            </div></div>
+          </li>
+
+          <li><a href="centres.html">Reciprocal Arrangement</a></li>
+          <li><a href="career-opportunities.html">Career Opportunities</a></li>
+          <li><a href="faq.html">Faq</a></li>
+
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <img src="assets/17.jpg" alt="" fetchpriority="high">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="about-us.html">About Us</a> / Board Members</nav>
+    <h1>Board Members</h1>
+    <p>The president, registrar and board members guiding the Institute of Business Psychology.</p>
+  </div>
+</div>
+
+<!-- BOARD -->
+<section>
+  <div class="wrap">
+    <div class="board">
+      <article class="card bm">
+        <img src="assets/12.jpg" alt="Dr. Ajimoko Adebayo Emmanuel" loading="lazy">
+        <div class="bm-body">
+          <span class="role">President</span>
+          <h2>Dr. Ajimoko Adebayo Emmanuel</h2>
+          <div class="cred">BSc, MBA, MSc, PhD</div>
+          <p><strong>Expert in:</strong> Business Psychology, Project Management, Research Methodology, Business Analysis and Marketing courses, with over 28 years of industry experience.</p>
+          
+        </div>
+      </article>
+      <article class="card bm">
+        <img src="assets/13.jpg" alt="Omotoyosi Oluwaseyi" loading="lazy">
+        <div class="bm-body">
+          <span class="role">Board Member, Membership</span>
+          <h3>Omotoyosi Oluwaseyi</h3>
+          <div class="cred">BSc (Hons) (University of Kingston, UK), ELSA</div>
+          <p>Safeguarding, welfare, pastoral and teaching professional with over 7 years of experience in the education sector, and a Sociology graduate of the University of Kingston, UK.</p>
+          <details><summary>Read full profile</summary><p>Toyosi is a Safeguarding Welfare, Pastoral and Teaching Personnel with over 7 years of experience in the Education sector, she is a Sociology graduate from the University of Kingston in the UK and has a vested interest in the development of Children and women’s health.</p>
+          <p>Toyosi has worked in partnership with external agencies in the UK to deliver programs in Education that focus on informing children and adults about relationships, mental wellbeing and additional needs. In her current role she is an educational psychologist facilitator and works alongside these professionals to develop the best action plans for vulnerable adolescents and children.</p>
+          <p>Toyosi’s role also encompasses working closely with professionals within the education support system in the UK to help children gain a deeper understanding of themselves and to work with parents and guardians to reintegrate students back into mainstream education or alternative provisions.</p>
+          <p>Toyosi is also the founder of The Girls Wellbeing scheme of work, a scheme of work created to support, enhance and inform young females about their anatomy; encourage safe wellbeing practices; present current opportunities for personal development and cultivate a healthy self-esteem.</p>
+          <p>Toyosi has extensive certifications in Counselling, Emotional literacy, Mental health, Digital Media; she is also an educational healthcare plan co-writer and has certifications in data management in the workplace, governance and clerking and health and safety.</p>
+          <p>Outside her commitment to her roles in education, Toyosi also gained accreditation in Wedding planning and Events and has planned beautiful corporate and social events to date.</p></details>
+        </div>
+      </article>
+      <article class="card bm">
+        <img src="assets/14.jpg" alt="Dr Arinze C. Nwoba" loading="lazy">
+        <div class="bm-body">
+          <span class="role">Board Member, Certification &amp; Training</span>
+          <h3>Dr Arinze C. Nwoba</h3>
+          <div class="cred">MSc (Leeds), PhD (Leeds)</div>
+          <p>Lecturer in Marketing and Marketing Communications at the University of Greenwich, with a PhD in Strategic Marketing Management from the University of Leeds, UK.</p>
+          <details><summary>Read full profile</summary><p>Joined the University of Greenwich in September 2019 as a Lecturer in Marketing and Marketing Communications. He holds a PhD in Strategic Marketing Management as well as an MSc in Management from the University of Leeds, United Kingdom. Arinze also has a BSc in Economics from Babcock University, Nigeria. He was previously a research and teaching assistant at the University of Leeds, UK and a business tutor at Leeds International Study Centre, Study Group, United Kingdom.</p>
+          <p>Arinze’s research interest focuses on the interface between organisational sustainability strategies, managerial networking relationship, emerging market strategies and market performance. Arinze is particularly interested in research that focuses on how emerging market firms survive in the face of institutional adversity. He has presented his on-going research at renowned marketing and management academic conferences.</p>
+          <p>Arinze’s style of teaching includes paying attention to the use of relevant practical examples, based on case studies, relevant research papers and experience, to help students comprehend the theoretical underpinnings of academic theories and phenomena better. In doing so, he encourages an interactive class and stimulates an atmosphere where students freely ask questions and engage with their fellow students in discussions.</p>
+          <p>Arinze is currently the module leader on Global Marketing Management (Year 2) and Global Marketing and Emerging issues (Masters level).</p></details>
+        </div>
+      </article>
+      <article class="card bm">
+        
+        <div class="bm-body">
+          <span class="role">Registrar</span>
+          
+          <div class="cred">BSc, PGD, MBA (Heriot Watt), SFIBP, CBPsychol®, CBAP, FCIMS (USA), PhD (in view)</div>
+          
+          
+        </div>
+      </article>
+      <article class="card bm">
+        <img src="assets/15.jpg" alt="Olanipekun Lateef O." loading="lazy">
+        <div class="bm-body">
+          <span class="role">Board Member, Journal Secretary</span>
+          <h3>OLANIPEKUN Lateef O.</h3>
+          <div class="cred">BSc, MSc, MBA, PhD, PGDE, ACIPM, HRPL, SFIBP</div>
+          <p>Lecturer at Elizade University, Ilara-Mokin, Ondo State, with a PhD in Human Resource Management from Lagos State University and a record of publication in journals in Nigeria and abroad.</p>
+          <details><summary>Read full profile</summary><p>Holds a Diploma in Industrial and Labour Relations, a Bachelor of Science Degree in Industrial and Labour Relations, and a Master of Science Degree in Industrial Relations and Human Resources Management from Olabisi Onabanjo University, Ogun State, and a Master of Business Administration in Human Resource Development from the African Institute of Science, Administration and Commercial Studies, Togo.</p>
+          <p>He holds a PhD in Human Resource Management from the Department of Industrial Relations and Human Resource Management, Lagos State University, Ojo, Lagos, Nigeria. He is a researcher who enjoys investigating multidisciplinary research phenomena. He is widely published in journals of repute in Nigeria and abroad, and has attended conferences both locally and internationally.</p>
+          <ul>
+            <li>Member, International Labour and Employment Relations Association (ILERA)</li>
+            <li>Member, School of Labour and Industrial Relations, Philippines</li>
+            <li>Associate Member, Chartered Institute of Personnel Management of Nigeria (ACIPM)</li>
+            <li>Member, Nigerian Institute for Training and Development (NITAD)</li>
+            <li>Senior Fellow, Institute of Business Psychology, Nigeria</li>
+            <li>Lecturer and Faculty staff at Elizade University, Ilara-Mokin, Ondo State, Nigeria</li>
+            <li>Journal Secretary to Elizade University Journal of Human Resource Management</li>
+          </ul></details>
+        </div>
+      </article>
+      <article class="card bm">
+        <img src="assets/16.jpg" alt="Kamran Javed" loading="lazy">
+        <div class="bm-body">
+          <span class="role">Board Member, Quality Assurance</span>
+          <h3>Kamran Javed</h3>
+          <div class="cred">LLB, MBA, MA (ECO), MIT, FCCPA, FCPA, FCGA, FCIA, CICA, FCMA, FFA, CIFP, FAICP (UK), SFIBP</div>
+          <p>Mr. Kamran Javed is a Corporate, Financial, and Legal consultant and has over twenty years of practical experience in top-level management positions in many organizations. Currently, he is CEO of KJ &amp; Associates and Director of many private limited companies.</p>
+          
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <div>
+      <h2>Work with the Institute</h2>
+      <p class="band-p">Join the community, or speak to us about consulting services for your organisation.</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn btn-gold" href="application-form.html">Register now <span class="arr"></span></a>
+      <a class="btn btn-ghost" href="contact-ibp.html" style="color:#1e1e1e;border-color:#1e1e1e;background:transparent">Contact IBP</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img class="foot-logo" src="assets/logo.png" alt="IBP logo" width="84" height="84" loading="lazy">
+        <h4>The Institute of Business Psychology of Nigeria</h4>
+        <p>Advancing Business Psychology as an interdisciplinary field, to improve workplace and organisational performance.</p>
+      </div>
+      <div>
+        <h4>Site navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="membership.html">Membership categories</a></li>
+          <li><a href="career-opportunities.html">Career opportunities</a></li>
+          <li><a href="about-us.html">About us</a></li>
+          <li><a href="contact-ibp.html">Contact us</a></li>
+          <li><a href="policies-and-procedures.html">Policies and privacy</a></li>
+          <li><a href="terms-and-conditions.html">Terms and conditions</a></li>
+          <li><a href="website-disclaimer.html">Website disclaimer</a></li>
+          <li><a href="about-cookies.html">About cookies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Registered office</h4>
+        <address><strong style="color:#fff">Lagos</strong><br>Suite 100, Rear Car Park Wing, 38 Opebi Road, Ikeja, Lagos</address>
+        <address><strong style="color:#fff">Abuja</strong><br>Apartment 4, Plot 104, Emmanuel Adiele Street, off Mike Akhigbe Road, Jabi, Abuja</address>
+        <p><a href="tel:+2347077157386">07077157386</a> | <a href="tel:+2349090472881">09090472881</a></p>
+      </div>
+      <div>
+        <h4>Follow us</h4>
+        <div class="socials">
+          <a href="https://web.facebook.com/Institute-of-Business-Psychology-Nigeria-269840127148335/" target="_blank" rel="noopener" aria-label="IBP Nigeria on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.linkedin.com/company/the-institute-of-business-psychology-nigeria/" target="_blank" rel="noopener" aria-label="IBP Nigeria on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://www.instagram.com/inst.bus_psych/" target="_blank" rel="noopener" aria-label="IBP Nigeria on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2013 – 2026 IBP Nigeria. All rights reserved.</span>
+      <span>Our Certified Business Psychology CBPsychol® is duly registered with the Ministry of Trade and Investment, Commercial Law Department Office</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/2347077157386" aria-label="Chat with us on WhatsApp">💬</a>
+
+<script>
+(function(){
+  /* hero tabs */
+  var tabs=document.querySelectorAll('.tabrow [role="tab"]');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){
+        x.setAttribute('aria-selected','false');
+        var p=document.getElementById(x.getAttribute('aria-controls'));
+        p.classList.remove('active');p.hidden=true;
+      });
+      t.setAttribute('aria-selected','true');
+      var panel=document.getElementById(t.getAttribute('aria-controls'));
+      panel.classList.add('active');panel.hidden=false;
+    });
+  });
+
+  /* mega menu: opens on hover (desktop) or click/tap/keyboard; one at a time */
+  var items=document.querySelectorAll('nav.main > ul > li.has-mega');
+  var desktop=window.matchMedia('(min-width:1101px)');
+  var timer;
+  function closeAll(){items.forEach(function(li){li.classList.remove('open');li.querySelector('button').setAttribute('aria-expanded','false')})}
+  function openItem(li){closeAll();li.classList.add('open');li.querySelector(':scope > button').setAttribute('aria-expanded','true')}
+  items.forEach(function(li){
+    var b=li.querySelector(':scope > button');
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var wasOpen=li.classList.contains('open');
+      if(desktop.matches){openItem(li);return}   /* desktop: hover already opened it, so a click keeps it open */
+      closeAll();
+      if(!wasOpen){openItem(li)}
+    });
+    li.addEventListener('mouseenter',function(){
+      if(!desktop.matches)return;
+      clearTimeout(timer);openItem(li);
+    });
+    li.addEventListener('mouseleave',function(){
+      if(!desktop.matches)return;
+      clearTimeout(timer);
+      timer=setTimeout(function(){li.classList.remove('open');b.setAttribute('aria-expanded','false')},180);
+    });
+    li.querySelector('.close').addEventListener('click',closeAll);
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest('.mega'))closeAll()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+
+  /* mobile menu */
+  var toggle=document.querySelector('.menu-toggle'),nav=document.getElementById('mainnav');
+  toggle.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open);
+  });
+})();
+</script>
+<script>
+(function(){
+  /* hero slider: autoplay only (no on-screen controls) */
+  var slider=document.querySelector('.slider');
+  if(slider){
+    var slides=[].slice.call(slider.querySelectorAll('.slide'));
+    var reduce=window.matchMedia('(prefers-reduced-motion:reduce)');
+    var i=0,timer=null,hold=false;
+    function show(n){
+      i=(n+slides.length)%slides.length;
+      slides.forEach(function(s,k){var on=k===i;s.classList.toggle('is-active',on);s.setAttribute('aria-hidden',on?'false':'true')});
+    }
+    function stop(){clearInterval(timer);timer=null}
+    function start(){stop();if(reduce.matches||hold||document.hidden)return;timer=setInterval(function(){show(i+1)},6500)}
+    slider.addEventListener('mouseenter',function(){hold=true;stop()});
+    slider.addEventListener('mouseleave',function(){hold=false;start()});
+    slider.addEventListener('focusin',function(){hold=true;stop()});
+    slider.addEventListener('focusout',function(){hold=false;start()});
+    document.addEventListener('visibilitychange',start);
+    start();
+  }
+
+  /* menu links that jump to a part of this page: close the open menu */
+  document.querySelectorAll('.mega a').forEach(function(a){
+    a.addEventListener('click',function(){
+      document.querySelectorAll('nav.main > ul > li.open').forEach(function(li){li.classList.remove('open')});
+      var nav=document.getElementById('mainnav');if(nav)nav.classList.remove('open');
+    });
+  });
+
+  /* video: plays (muted) when scrolled into view, pauses when scrolled away */
+  var frame=document.getElementById('ytframe');
+  if(frame){
+    if(/^https?:$/.test(location.protocol)){frame.src=frame.src+'&origin='+encodeURIComponent(location.origin)}
+    var player=null,ready=false,visible=false,reduceV=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    window.onYouTubeIframeAPIReady=function(){
+      player=new YT.Player(frame,{events:{onReady:function(){ready=true;if(visible&&!reduceV)player.playVideo()}}});
+    };
+    var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          visible=e.isIntersecting&&e.intersectionRatio>=.5;
+          if(!ready)return;
+          if(visible&&!reduceV)player.playVideo();else if(!visible)player.pauseVideo();
+        });
+      },{threshold:[0,.5,1]}).observe(frame);
+    }
+  }
+})();
+</script>
+</body>
+</html>
