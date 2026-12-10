@@ -571,7 +571,7 @@ nav.main > ul > li > button,nav.main > ul > li > a{line-height:1.55}
       <p>Institute of Business Psychology (IBP), Nigeria</p>
     </div>
     <div class="video-frame">
-      <iframe id="ytframe" src="https://www.youtube.com/embed/EC5Nicjyl-k?enablejsapi=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Institute of Business Psychology (IBP), Nigeria: video" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <iframe id="ytframe" src="https://www.youtube.com/embed/EC5Nicjyl-k?enablejsapi=1&amp;playsinline=1&amp;rel=0" title="Institute of Business Psychology (IBP), Nigeria: video" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
     <p class="video-link"><a class="btn btn-gold" href="https://youtu.be/EC5Nicjyl-k" target="_blank" rel="noopener">Watch on YouTube <span class="arr"></span></a></p>
   </div>
@@ -756,13 +756,31 @@ nav.main > ul > li > button,nav.main > ul > li > a{line-height:1.55}
     });
   });
 
-  /* video: plays (muted) when scrolled into view, pauses when scrolled away */
+  /* video: plays with sound (default volume below) when scrolled into view, pauses when scrolled away.
+     Browsers may block autoplay-with-sound; if so we fall back to muted playback and unmute on the first click/tap/keypress.
+     The viewer can still mute or change volume with the player controls. */
   var frame=document.getElementById('ytframe');
   if(frame){
     if(/^https?:$/.test(location.protocol)){frame.src=frame.src+'&origin='+encodeURIComponent(location.origin)}
-    var player=null,ready=false,visible=false,reduceV=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var VOLUME=60; /* default volume, 0-100 */
+    var player=null,ready=false,visible=false,started=false,fellBack=false,reduceV=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function firstPlay(){
+      /* first start only: unmuted at default volume. Later plays leave the viewer's own mute/volume choice alone. */
+      started=true;
+      player.setVolume(VOLUME);player.unMute();player.playVideo();
+      setTimeout(function(){
+        var st=player.getPlayerState();
+        if(st!==1&&st!==3&&visible){player.mute();player.playVideo();fellBack=true} /* autoplay with sound was blocked */
+      },1200);
+    }
+    function unlockSound(){
+      if(!fellBack||!player)return;
+      fellBack=false;player.setVolume(VOLUME);player.unMute();
+    }
+    ['pointerdown','keydown','touchstart'].forEach(function(ev){document.addEventListener(ev,unlockSound,{passive:true})});
+    function tryPlay(){if(!started)firstPlay();else player.playVideo()}
     window.onYouTubeIframeAPIReady=function(){
-      player=new YT.Player(frame,{events:{onReady:function(){ready=true;if(visible&&!reduceV)player.playVideo()}}});
+      player=new YT.Player(frame,{events:{onReady:function(){ready=true;if(visible&&!reduceV)tryPlay()}}});
     };
     var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
     if('IntersectionObserver' in window){
@@ -770,7 +788,7 @@ nav.main > ul > li > button,nav.main > ul > li > a{line-height:1.55}
         es.forEach(function(e){
           visible=e.isIntersecting&&e.intersectionRatio>=.5;
           if(!ready)return;
-          if(visible&&!reduceV)player.playVideo();else if(!visible)player.pauseVideo();
+          if(visible&&!reduceV)tryPlay();else if(!visible)player.pauseVideo();
         });
       },{threshold:[0,.5,1]}).observe(frame);
     }
