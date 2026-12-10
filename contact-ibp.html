@@ -302,7 +302,6 @@ nav.main > ul > li > button,nav.main > ul > li > a{line-height:1.55}
 .adv img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 15%;background:#fff}
 .adv h3{padding:16px 12px 18px;margin:0}
 @media (max-width:620px){.slides{height:600px}.slide::before{background:rgba(14,14,14,.72)}.hd{column-gap:10px}.brand{gap:10px}.brand img{width:48px;height:48px}.brand-name{font-size:min(13px,3.1vw)}.menu-toggle{padding:0}}
-}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 
 /* ---------- about page ---------- */
@@ -749,7 +748,7 @@ nav.main > ul > li.current > button,nav.main > ul > li.current > a{color:var(--b
   toggle.addEventListener('click',function(e){e.stopPropagation();setMenu(!nav.classList.contains('open'))});
   nav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);toggle.focus()}});
-  desktop.addEventListener('change',function(){setMenu(false)});
+  if(desktop.addEventListener)desktop.addEventListener('change',function(){setMenu(false)});else if(desktop.addListener)desktop.addListener(function(){setMenu(false)});
   window.addEventListener('resize',function(){if(nav.classList.contains('open'))placeNav()});
 })();
 </script>
