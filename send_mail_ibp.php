@@ -21,7 +21,7 @@ foreach (['membership','diploma','firstName','otherNames','phone','company','job
 
 $email = filter_var(trim($_POST['email'] ?? ''), FILTER_VALIDATE_EMAIL);
 $email2 = trim($_POST['emailConfirm'] ?? '');
-$validMem = ['Fellow (FIBP)','Full Member (MIBP)','Associate (AIBP)','Graduate (GIBP)','Corporate'];
+$validMem = ['Fellow (FIBP)','Full Member (MIBP)','Associate (AIBP)','Graduate (GIBP)','Corporate','Executive Conversion Programme (Diploma + MIBP)'];
 
 if (!$f['firstName'] || !$f['otherNames'] || !$email || !$f['phone'] || !$f['address'] || !$f['city'] || !$f['state']
     || !$f['country'] || !$f['roleCategory'] || !$f['yearsPractice'] || !$f['workDescription'] || !$f['heardFrom'])
@@ -102,7 +102,9 @@ $sent = sendMime($to, $cc, line("IBP Application | {$f['membership']} | {$fullNa
 
 if ($sent) { // short acknowledgement to the applicant
     $ack = "Dear {$f['firstName']},{$nl}{$nl}Thank you for applying to the Institute of Business Psychology of Nigeria.{$nl}"
-         . "Your reference number is {$ref}. Our Secretariat will review your application and contact you with next steps, including payment details.{$nl}{$nl}"
+         . "Your reference number is {$ref}. " . ($f['membership'] === 'Executive Conversion Programme (Diploma + MIBP)'
+             ? "Our Secretariat will review your application for the Executive Conversion Programme. No payment is required at this stage; if you meet the preliminary eligibility requirements, you will be invited to pay the application fee to reserve your place.{$nl}{$nl}"
+             : "Our Secretariat will review your application and contact you with next steps, including payment details.{$nl}{$nl}")
          . "IBP Secretariat{$nl}07077157386 | 09094440777";
     sendMime($email, '', "IBP application received [{$ref}]", $ack, TO_MEMBERSHIP);
 }

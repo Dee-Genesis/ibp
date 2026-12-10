@@ -285,6 +285,8 @@ header.site .wrap,footer .wrap{max-width:none;padding-left:0;padding-right:0}
             </div></div>
           </li>
 
+          <li><a href="executive-conversion.html">Executive Conversion</a></li>
+
           <li class="has-mega">
             <button aria-expanded="false">CBPsychol®</button>
             <div class="mega"><div class="wrap mega-in">
@@ -331,14 +333,13 @@ header.site .wrap,footer .wrap{max-width:none;padding-left:0;padding-right:0}
 
           <li><a href="centres.html">Reciprocal Arrangement</a></li>
           <li><a href="career-opportunities.html">Career Opportunities</a></li>
-          <li><a href="faq.html">Faq</a></li>
 
         </ul>
       </nav>
     </div>
   </div>
 </header>
-<div class="hero"><div><span>IBP Application Portal</span><h1>Apply for IBP Membership or the CBPsychol® Diploma</h1><p>Complete each step carefully. Applications are reviewed by the IBP Secretariat, and you will be contacted on the email address you provide.</p></div></div>
+<div class="hero"><div><span>IBP Application Portal</span><h1>Apply for IBP Membership, the Executive Conversion Programme or the CBPsychol® Diploma</h1><p>Complete each step carefully. Applications are reviewed by the IBP Secretariat, and you will be contacted on the email address you provide.</p></div></div>
 
 <div class="layout" id="layout">
 <aside><div class="h">Your Progress</div><div class="steps" id="steps"></div>
@@ -352,7 +353,7 @@ header.site .wrap,footer .wrap{max-width:none;padding-left:0;padding-right:0}
 <!-- STEP 1 -->
 <section class="panel active" id="panel-1">
 <h2>Choose Your <em>Application</em></h2>
-<p class="sub">Select the IBP membership category you are applying for. You may also apply for the CBPsychol® Professional Diploma.</p>
+<p class="sub">Select the IBP membership category you are applying for. You can also apply for the Executive Conversion Programme (Executive Professional Diploma + Full Professional Membership) or the CBPsychol® Professional Diploma.</p>
 <div class="sec">Membership Category <span class="req">*</span></div>
 <div class="choice" id="memberChoice">
 <label><input type="radio" name="membership" value="Fellow (FIBP)"><span>Fellow (FIBP)<small>₦250,000</small></span></label>
@@ -361,8 +362,13 @@ header.site .wrap,footer .wrap{max-width:none;padding-left:0;padding-right:0}
 <label><input type="radio" name="membership" value="Graduate (GIBP)"><span>Graduate (GIBP)<small>₦70,000</small></span></label>
 <label><input type="radio" name="membership" value="Corporate"><span>Corporate<small>Contact IBP for fee</small></span></label>
 </div>
+<div class="sec" style="margin-top:18px">Executive Conversion Programme</div>
+<div class="choice" id="execChoice">
+<label><input type="radio" name="membership" id="execOpt" value="Executive Conversion Programme (Diploma + MIBP)"><span>Executive Conversion Programme<small>Diploma + MIBP · ₦190,000 · 8 weekends</small></span></label>
+</div>
 <div class="info" id="info"></div>
 <div class="sec">Professional Diploma (optional)</div>
+<p id="diplomaNote" style="display:none;font-size:.82rem;color:var(--soft);margin:-4px 0 10px">The Executive Conversion Programme already includes its own diploma and MIBP membership, so the CBPsychol® option is not available with it.</p>
 <div class="field"><label class="choice" style="display:block"><span style="font-weight:500;font-size:.88rem"><input type="checkbox" name="diploma" id="diploma" value="Certified Business Psychologist - CBPsychol®" style="display:inline;width:auto;margin-right:8px">I also want to apply for the <b>Certified Business Psychologist – CBPsychol®</b> Professional Postgraduate Diploma (9 modules, 12 months, 100% online)</span></label></div>
 <div class="nav"><span></span><button type="button" class="next" onclick="go(2)">Continue →</button></div>
 </section>
@@ -458,6 +464,7 @@ header.site .wrap,footer .wrap{max-width:none;padding-left:0;padding-right:0}
           <li><a href="index.html">Home</a></li>
           <li><a href="about-us.html">About us</a></li>
           <li><a href="contact-ibp.html">Contact us</a></li>
+          <li><a href="faq.html">FAQ</a></li>
         </ul>
       </nav>
       <nav class="foot-col" aria-label="Membership">
@@ -497,6 +504,7 @@ const INFO={
 'Full Member (MIBP)':['Fee ₦200,000','5–10 years of work experience in HR, coaching, consulting, OD, psychology or related areas','Recognised degree in psychology, business, HR or allied disciplines','Demonstrable experience applying behavioural insight in organisations','Professional portfolio (CV, project samples or impact evidence)'],
 'Associate (AIBP)':['Fee ₦150,000','Degree or diploma (completed or in progress) in psychology, business, HR or related fields','Up to 5 years of professional experience in a relevant area'],
 'Graduate (GIBP)':['Fee ₦70,000','Completed undergraduate or postgraduate degree in psychology, business, HR, behavioural science or related field','Limited or no professional experience yet'],
+'Executive Conversion Programme (Diploma + MIBP)':['Fee ₦190,000 (₦20,000 application fee, ₦120,000 diploma and MIBP, ₦50,000 induction)','Executive Professional Diploma in Applied Business Psychology + Full Professional Membership (MIBP)','Recognised academic or professional qualification and relevant professional, business or managerial experience; no Psychology degree required','8 live virtual weekends from 27 February 2027; Grand Induction in Lagos on 24 April 2027','No payment is needed now: the ₦20,000 application fee is requested only after the Institute confirms preliminary eligibility'],
 'Corporate':['Fee: not published online — the Secretariat will confirm after you apply']};
 let cur=1;
 const $=id=>document.getElementById(id), val=id=>($(id)?.value||'').trim();
@@ -512,6 +520,10 @@ function showErr(m){const a=$('alert');a.innerHTML=m;a.style.display=m?'block':'
 
 document.querySelectorAll('input[name=membership]').forEach(r=>r.addEventListener('change',()=>{
  const d=INFO[mem()],b=$('info');b.innerHTML=`<b>${mem()}</b>${d[0]}<ul>${d.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul>`;b.style.display='block'}));
+
+function syncDiploma(){const x=mem()==='Executive Conversion Programme (Diploma + MIBP)',d=$('diploma');if(x)d.checked=false;d.disabled=x;$('diplomaNote').style.display=x?'block':'none'}
+document.querySelectorAll('input[name=membership]').forEach(r=>r.addEventListener('change',syncDiploma));
+if(new URLSearchParams(location.search).get('programme')==='executive'){const e=$('execOpt');e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))}
 
 document.querySelectorAll('input[type=file]').forEach(f=>f.addEventListener('change',()=>{
  const file=f.files[0],n=$('n-'+f.id);n.textContent='';f.closest('.drop').classList.remove('error');

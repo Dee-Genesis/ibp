@@ -26,6 +26,7 @@
     {title:'Benefits of IBP',section:'Membership',url:'benefits-of-ibp.html',kw:'benefits certificate of membership professional letters networking publications meetings workshops conference job register recruitment certification'},
     {title:'Application form',section:'Membership',url:'application-form.html',kw:'apply register join application membership'},
 
+    {title:'Executive Conversion Programme',section:'Executive Conversion',url:'executive-conversion.html',kw:'executive conversion programme applied business psychology executive professional diploma full professional membership MIBP 8 weekends live virtual classes 2027 cohort induction lagos instalments fees 190000 no psychology degree required'},
     {title:'CBPsychol®',section:'CBPsychol®',url:'level-7-qualification.html',kw:'certified business psychologist level 7 diploma postgraduate modules 12 months online viva certification entry requirements target audience'},
     {title:'CBPsychol® Conversion Programme',section:'CBPsychol®',url:'qualifications.html',kw:'assessment process portfolio applied practice case studies independent assessment final interview induction'},
     {title:'NYSC Programme',section:'CBPsychol®',url:'nysc-programme.html',kw:'NYSC professional certificate business psychology corps members graduates state programme coordinators employability graduate membership GIBP'},
